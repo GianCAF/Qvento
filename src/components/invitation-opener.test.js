@@ -1,0 +1,23 @@
+import { describe, expect, it, vi } from 'vitest'
+import { JSDOM } from 'jsdom'
+import { renderInvitationOpener } from './invitation-opener.js'
+
+describe('renderInvitationOpener', () => {
+  it('inicia la apertura con el toque antes de revelar la invitación', () => {
+    vi.useFakeTimers()
+    const dom = new JSDOM('<main></main>')
+    const main = dom.window.document.querySelector('main')
+    const onOpen = vi.fn()
+    const onOpened = vi.fn()
+    const opener = renderInvitationOpener(main, { onOpen, onOpened })
+    const button = opener.querySelector('button')
+    expect(button.textContent).toContain('Toca para abrir tu invitación')
+    button.click()
+    expect(onOpen).toHaveBeenCalledOnce()
+    expect(opener.classList.contains('is-opening')).toBe(true)
+    vi.advanceTimersByTime(1450)
+    expect(onOpened).toHaveBeenCalledOnce()
+    expect(main.querySelector('.invitation-opener')).toBeNull()
+    vi.useRealTimers()
+  })
+})

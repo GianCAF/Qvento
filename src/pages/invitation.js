@@ -9,6 +9,7 @@ import { renderAnimatedBackground } from '../components/animated-background.js'
 import { invitationMediaUrl } from '../services/invitation-media.js'
 import { renderQuinceaneraAnimation } from '../components/quinceanera-animation.js'
 import { enableInvitationAudio } from '../components/invitation-audio.js'
+import { renderInvitationOpener } from '../components/invitation-opener.js'
 
 function createArrowButton(direction) {
   const gradientId = `scene-arrow-gradient-${direction}`
@@ -50,7 +51,8 @@ export async function invitationPage(token) {
   if (!data) throw new Error('Esta invitación no existe o ya no está disponible.')
 
   const main = document.createElement('main')
-  main.className = 'invitation-shell min-h-screen overflow-hidden'
+  main.className = 'invitation-shell is-sealed min-h-screen overflow-hidden'
+  main.tabIndex = -1
   const theme = applyTheme(main, data.invitation_theme)
   applyTheme(document.documentElement, theme)
   document.documentElement.classList.add('invitation-page-root')
@@ -71,13 +73,22 @@ export async function invitationPage(token) {
   }
 
   const audioUrl = invitationMediaUrl(data.invitation_audio_path, 'audio')
+  let audioPlayback
   if (audioUrl) {
     const audio = document.createElement('audio')
-    const playback = enableInvitationAudio(audio, main)
+    audioPlayback = enableInvitationAudio(audio, main)
     audio.src = audioUrl
     main.append(audio)
-    window.setTimeout(playback.play, 0)
+    window.setTimeout(audioPlayback.play, 0)
   }
+
+  renderInvitationOpener(main, {
+    onOpen: () => audioPlayback?.play(),
+    onOpened: () => {
+      main.classList.remove('is-sealed')
+      main.focus({ preventScroll: true })
+    },
+  })
 
   const scene = (eyebrow, title) => {
     const section = document.createElement('section')
