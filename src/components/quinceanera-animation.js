@@ -44,7 +44,7 @@ export function renderQuinceaneraAnimation(container, theme = {}) {
       </g>
       <path class="qv-skin qv-neck" d="M136 162h30l5 30h-40Z" />
       <path class="qv-necklace" d="M126 183c14 17 34 17 50 0"/><circle class="qv-necklace-jewel" cx="151" cy="199" r="5"/>
-      <g class="qv-arm-motion qv-arm-left"><path class="qv-arm" d="M116 198c-20 15-25 37-12 50 9 9 21 11 35 12"/></g>
+      <g class="qv-arm-motion qv-arm-left"><path class="qv-arm" d="M116 198c-20 15-25 37-12 50"/></g>
       <g class="qv-arm-motion qv-arm-right"><path class="qv-arm" d="M183 198c27 11 36 40 54 63 11 14 24 17 34 6"/></g>
       <path class="qv-dress-bodice" d="M111 184c11-9 25-6 39 5 14-11 29-14 41-5l8 86H101Z" />
       <path class="qv-bodice-panel" d="M150 190v75M112 193c11 16 22 22 38 22 16 0 28-7 40-23" />
@@ -57,7 +57,7 @@ export function renderQuinceaneraAnimation(container, theme = {}) {
         <path class="qv-dress-highlight" d="M150 280c-12 62-15 111-9 153M106 284c-24 58-38 105-41 143M195 284c24 57 38 104 42 143" />
         <g class="qv-dress-glitter"><path d="m99 319 3 7 7 3-7 3-3 7-3-7-7-3 7-3Zm89 42 4 9 9 4-9 4-4 9-4-9-9-4 9-4Zm-73 35 3 7 7 3-7 3-3 7-3-7-7-3 7-3Zm91-81 2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/><circle cx="79" cy="365" r="2"/><circle cx="224" cy="411" r="2"/><circle cx="159" cy="337" r="2"/></g>
       </g>
-      <g class="qv-hand-motion qv-arm-left"><ellipse class="qv-skin qv-hand" cx="139" cy="260" rx="9" ry="7"/></g>
+      <g class="qv-hand-motion qv-arm-left"><path class="qv-arm qv-foreground-arm" d="M104 248c9 9 21 11 35 12"/><ellipse class="qv-skin qv-hand" cx="139" cy="260" rx="9" ry="7"/></g>
       <g class="qv-hand-motion qv-arm-right"><ellipse class="qv-skin qv-hand" cx="270" cy="267" rx="9" ry="7"/></g>
       <g class="qv-bouquet"><path class="qv-bouquet-stems" d="M137 263c4 20 7 34 9 49M148 262c0 21 1 36 2 52M158 263c-3 20-5 34-6 49"/><path class="qv-bouquet-leaf" d="M133 257c-12-1-18-8-18-18 12 0 19 6 22 15M158 258c13-2 19-9 19-20-12 1-20 7-23 17M143 250c-7-10-4-20 5-27 7 9 8 19 2 27"/><g class="qv-bouquet-flowers"><circle cx="129" cy="247" r="12"/><circle cx="147" cy="239" r="14"/><circle cx="164" cy="249" r="12"/><circle cx="147" cy="258" r="13"/></g><g class="qv-flower-centers"><circle cx="129" cy="247" r="4"/><circle cx="147" cy="239" r="5"/><circle cx="164" cy="249" r="4"/><circle cx="147" cy="258" r="4"/></g></g>
     </g>

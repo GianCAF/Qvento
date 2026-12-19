@@ -135,6 +135,7 @@ html.invitation-page-root.has-animated-background body {
 .qv-crown-jewel { fill: color-mix(in srgb, var(--qv-crown-color), white 58%); stroke-width: 2; }
 .qv-arm-motion { transform-box: view-box; }
 .qv-arm { fill: none; stroke: var(--qv-skin-color); stroke-width: 18; stroke-linecap: round; filter: drop-shadow(0 1px color-mix(in srgb, var(--qv-skin-color), #78350f 28%)); }
+.qv-foreground-arm { stroke-width: 19; }
 .qv-hand { stroke: color-mix(in srgb, var(--qv-skin-color), #78350f 24%); stroke-width: 2; }
 .qv-arm-left, .qv-bouquet { animation: qv-arm-left 2.2s ease-in-out infinite; transform-box: view-box; transform-origin: 116px 198px; }
 .qv-arm-right { animation: qv-arm-right 2.2s ease-in-out infinite; transform-origin: 183px 198px; }

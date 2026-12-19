@@ -186,6 +186,7 @@ export async function invitationPage(token) {
     track.style.transform = `translateX(-${current * 100}%)`
     previous.hidden = current === 0
     next.hidden = current === scenes.length - 1
+    if (decoration) decoration.hidden = main.classList.contains('is-sealed') || current === scenes.length - 1
     progress.textContent = `${current + 1} / ${scenes.length}`
     window.requestAnimationFrame(() => {
       track.style.height = `${scenes[current].scrollHeight}px`
@@ -239,7 +240,6 @@ export async function invitationPage(token) {
       track.hidden = false
       navigation.hidden = false
       main.classList.remove('is-sealed')
-      if (decoration) decoration.hidden = false
       update()
       main.focus({ preventScroll: true })
     },
