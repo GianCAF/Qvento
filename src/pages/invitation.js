@@ -73,9 +73,9 @@ export async function invitationPage(token) {
   const audioUrl = invitationMediaUrl(data.invitation_audio_path, 'audio')
   if (audioUrl) {
     const audio = document.createElement('audio')
+    const playback = enableInvitationAudio(audio, main)
     audio.src = audioUrl
     main.append(audio)
-    const playback = enableInvitationAudio(audio, main)
     window.setTimeout(playback.play, 0)
   }
 

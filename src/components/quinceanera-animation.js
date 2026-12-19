@@ -35,14 +35,17 @@ export function renderQuinceaneraAnimation(container, theme = {}) {
         <path class="qv-hair qv-side-curl" d="M198 94c14 23 11 51-5 69l-11-16c11-17 12-34 5-50Z" />
         <g class="qv-face-details"><path class="qv-brow" d="M119 105c8-7 17-7 25-1M161 104c8-6 17-5 23 2"/><path class="qv-eye" d="M120 119c7 7 15 7 22 0M161 119c7 7 15 7 21 0"/><path class="qv-nose" d="M153 121c-2 10-1 15 5 17"/><path class="qv-smile" d="M137 146c10 11 24 11 34 0"/><ellipse class="qv-cheek" cx="119" cy="137" rx="10" ry="6"/><ellipse class="qv-cheek" cx="184" cy="137" rx="10" ry="6"/></g>
         <g class="qv-crown">
-          <path d="M104 55c11-21 21-22 31-2 5-28 16-38 26-4 11-22 23-20 33 5" />
-          <path d="M108 58c25-9 52-9 80 0"/><circle cx="119" cy="45" r="5"/><circle cx="149" cy="32" r="6"/><circle cx="179" cy="44" r="5"/>
+          <path class="qv-crown-band" d="M101 61c31-13 65-13 99 0l-4 10c-30-10-60-10-91 0Z"/>
+          <path class="qv-crown-arches" d="M108 59c5-23 19-26 29-5 2-29 15-40 25-7 9-25 24-24 31 7"/>
+          <path class="qv-crown-loop" d="M116 54c-7-13 8-22 17-10M143 48c-11-13-1-29 8-38 10 9 20 25 8 38M169 45c10-12 25-3 18 10"/>
+          <path class="qv-crown-center" d="M151 43c-13-11-9-24 0-34 9 10 13 23 0 34Z"/>
+          <circle class="qv-crown-jewel" cx="119" cy="51" r="4"/><circle class="qv-crown-jewel" cx="137" cy="51" r="4"/><circle class="qv-crown-jewel" cx="164" cy="50" r="4"/><circle class="qv-crown-jewel" cx="184" cy="51" r="4"/>
         </g>
       </g>
       <path class="qv-skin qv-neck" d="M136 162h30l5 30h-40Z" />
       <path class="qv-necklace" d="M126 183c14 17 34 17 50 0"/><circle class="qv-necklace-jewel" cx="151" cy="199" r="5"/>
-      <g class="qv-arm qv-arm-left"><path d="M116 198c-26 12-34 39-49 66-9 16-20 21-31 12" /></g>
-      <g class="qv-arm qv-arm-right"><path d="M183 198c27 11 36 40 54 63 11 14 24 17 34 6" /></g>
+      <g class="qv-arm-motion qv-arm-left"><path class="qv-arm" d="M116 198c-20 15-25 37-12 50 9 9 21 11 35 12"/><ellipse class="qv-skin qv-hand" cx="139" cy="260" rx="9" ry="7"/></g>
+      <g class="qv-arm-motion qv-arm-right"><path class="qv-arm" d="M183 198c27 11 36 40 54 63 11 14 24 17 34 6"/><ellipse class="qv-skin qv-hand" cx="270" cy="267" rx="9" ry="7"/></g>
       <path class="qv-dress-bodice" d="M111 184c11-9 25-6 39 5 14-11 29-14 41-5l8 86H101Z" />
       <path class="qv-bodice-panel" d="M150 190v75M112 193c11 16 22 22 38 22 16 0 28-7 40-23" />
       <path class="qv-waist-band" d="M101 258c31 10 65 10 98 0l3 17c-34 12-69 12-104 0Z"/>
@@ -54,7 +57,7 @@ export function renderQuinceaneraAnimation(container, theme = {}) {
         <path class="qv-dress-highlight" d="M150 280c-12 62-15 111-9 153M106 284c-24 58-38 105-41 143M195 284c24 57 38 104 42 143" />
         <g class="qv-dress-glitter"><path d="m99 319 3 7 7 3-7 3-3 7-3-7-7-3 7-3Zm89 42 4 9 9 4-9 4-4 9-4-9-9-4 9-4Zm-73 35 3 7 7 3-7 3-3 7-3-7-7-3 7-3Zm91-81 2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/><circle cx="79" cy="365" r="2"/><circle cx="224" cy="411" r="2"/><circle cx="159" cy="337" r="2"/></g>
       </g>
-      <g class="qv-bouquet"><path class="qv-bouquet-stems" d="M130 264c8 22 11 39 11 51M150 263c-2 25-2 40-1 55M166 264c-7 20-10 37-11 51"/><path class="qv-bouquet-leaf" d="M126 262c-14-1-20-9-20-21 13 0 22 6 25 17M165 261c15-2 22-10 22-23-14 1-23 8-27 19M139 251c-8-12-5-23 5-31 8 10 9 21 2 31"/><g class="qv-bouquet-flowers"><circle cx="126" cy="248" r="13"/><circle cx="147" cy="240" r="15"/><circle cx="169" cy="250" r="13"/><circle cx="146" cy="260" r="14"/></g><g class="qv-flower-centers"><circle cx="126" cy="248" r="4"/><circle cx="147" cy="240" r="5"/><circle cx="169" cy="250" r="4"/><circle cx="146" cy="260" r="4"/></g></g>
+      <g class="qv-bouquet"><path class="qv-bouquet-stems" d="M137 263c4 20 7 34 9 49M148 262c0 21 1 36 2 52M158 263c-3 20-5 34-6 49"/><path class="qv-bouquet-leaf" d="M133 257c-12-1-18-8-18-18 12 0 19 6 22 15M158 258c13-2 19-9 19-20-12 1-20 7-23 17M143 250c-7-10-4-20 5-27 7 9 8 19 2 27"/><g class="qv-bouquet-flowers"><circle cx="129" cy="247" r="12"/><circle cx="147" cy="239" r="14"/><circle cx="164" cy="249" r="12"/><circle cx="147" cy="258" r="13"/></g><g class="qv-flower-centers"><circle cx="129" cy="247" r="4"/><circle cx="147" cy="239" r="5"/><circle cx="164" cy="249" r="4"/><circle cx="147" cy="258" r="4"/></g></g>
     </g>
   </svg>`
   container.append(layer)

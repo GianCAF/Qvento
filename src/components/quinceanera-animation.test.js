@@ -14,6 +14,8 @@ describe('renderQuinceaneraAnimation', () => {
     expect(layer.querySelector('.qv-quinceanera')).not.toBeNull()
     expect(layer.querySelector('.qv-face-details')).not.toBeNull()
     expect(layer.querySelector('.qv-bouquet')).not.toBeNull()
+    expect(layer.querySelector('.qv-crown-loop')).not.toBeNull()
+    expect(layer.querySelectorAll('.qv-crown-jewel')).toHaveLength(4)
     expect(layer.querySelectorAll('.qv-dress-layer')).toHaveLength(3)
     expect(layer.style.getPropertyValue('--qv-dress-color')).toBe('#123ABC')
     expect(layer.style.getPropertyValue('--qv-skin-color')).toBe('#D99572')
