@@ -83,6 +83,7 @@ export async function invitationPage(token) {
   }
 
   renderInvitationOpener(main, {
+    initial: data.celebrant_name,
     onOpen: () => audioPlayback?.play(),
     onOpened: () => {
       main.classList.remove('is-sealed')
