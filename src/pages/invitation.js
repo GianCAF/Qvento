@@ -63,13 +63,14 @@ export async function invitationPage(token) {
   main.append(track)
 
   const imageUrl = invitationMediaUrl(data.invitation_image_path, 'image')
+  let decoration
   if (imageUrl) {
-    const decoration = document.createElement('img')
+    decoration = document.createElement('img')
     decoration.className = 'invitation-decoration'
     decoration.dataset.position = data.invitation_image_position || 'bottom-right'
     decoration.src = imageUrl
     decoration.alt = ''
-    main.append(decoration)
+    decoration.hidden = true
   }
 
   const audioUrl = invitationMediaUrl(data.invitation_audio_path, 'audio')
@@ -87,6 +88,7 @@ export async function invitationPage(token) {
     onOpen: () => audioPlayback?.play(),
     onOpened: () => {
       main.classList.remove('is-sealed')
+      if (decoration) decoration.hidden = false
       main.focus({ preventScroll: true })
     },
   })
@@ -237,6 +239,7 @@ export async function invitationPage(token) {
   scenes.forEach((item) => resizeObserver.observe(item))
   navigation.append(previous, progress, next)
   main.append(navigation)
+  if (decoration) document.body.append(decoration)
   update()
   return main
 }
