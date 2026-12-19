@@ -9,6 +9,7 @@ const PROPERTY_MAP = {
 
 const BACKGROUND_COLOR_KEYS = ['background_color_1', 'background_color_2', 'background_color_3']
 const ANIMATION_COLOR_KEYS = ['animation_background_color', 'animation_color_1', 'animation_color_2']
+const CHARACTER_COLOR_KEYS = ['quinceanera_dress_color', 'quinceanera_skin_color', 'quinceanera_hair_color', 'quinceanera_crown_color']
 const BACKGROUND_STYLES = new Set(BACKGROUND_PRESETS.map(({ value }) => value))
 const ANIMATION_STYLES = new Set(ANIMATED_BACKGROUND_PRESETS.map(({ value }) => value))
 
@@ -60,6 +61,10 @@ export function sanitizeTheme(theme = {}) {
   safe.background_color = safe.background_color_1
   safe.animation_style = ANIMATION_STYLES.has(theme.animation_style) ? theme.animation_style : DEFAULT_THEME.animation_style
   ANIMATION_COLOR_KEYS.forEach((key) => {
+    safe[key] = isHexColor(theme[key]) ? theme[key].toUpperCase() : DEFAULT_THEME[key]
+  })
+  safe.character_animation = theme.character_animation === 'quinceanera' ? 'quinceanera' : 'none'
+  CHARACTER_COLOR_KEYS.forEach((key) => {
     safe[key] = isHexColor(theme[key]) ? theme[key].toUpperCase() : DEFAULT_THEME[key]
   })
   return safe

@@ -13,6 +13,7 @@ import { renderQr, downloadQr } from '../components/qr-generator.js'
 import { showToast } from '../components/toast.js'
 import { invitationMediaUrl, removeInvitationMedia, uploadInvitationMedia, validateInvitationMedia } from '../services/invitation-media.js'
 import { removeImageBackground } from '../services/background-removal.js'
+import { renderQuinceaneraAnimation } from '../components/quinceanera-animation.js'
 
 function invitationModal(token, guestName) {
   const url = invitationUrl(token)
@@ -65,6 +66,32 @@ function createColorField(key, label, value) {
   input.name = key
   input.value = value
   field.append(text, input)
+  return field
+}
+
+function createCharacterColorField(key, label, value) {
+  const field = document.createElement('label')
+  field.className = 'hex-color-field'
+  const title = document.createElement('span')
+  title.textContent = label
+  const controls = document.createElement('span')
+  controls.className = 'hex-color-controls'
+  const picker = document.createElement('input')
+  picker.type = 'color'
+  picker.value = value
+  picker.setAttribute('aria-label', `Elegir ${label.toLowerCase()}`)
+  const text = document.createElement('input')
+  text.type = 'text'
+  text.name = key
+  text.value = value
+  text.maxLength = 7
+  text.pattern = '#[0-9A-Fa-f]{6}'
+  text.required = true
+  text.setAttribute('aria-label', `${label} en hexadecimal`)
+  picker.addEventListener('input', () => { text.value = picker.value.toUpperCase() })
+  text.addEventListener('input', () => { if (/^#[0-9a-f]{6}$/i.test(text.value)) picker.value = text.value })
+  controls.append(picker, text)
+  field.append(title, controls)
   return field
 }
 
@@ -261,7 +288,7 @@ export async function eventDetailPage(id) {
   await refreshGuests()
 
   const designCard = document.createElement('article'); designCard.className = 'card'
-  designCard.innerHTML = `<h2 class="text-2xl font-bold">Personalizar invitación</h2><p class="text-sm text-slate-500">Los cambios se muestran antes de guardarlos.</p><form class="mt-6 grid gap-5" data-theme-form><label class="field">Código de vestimenta<input name="dress_code" maxlength="120" placeholder="Ej. Formal, coctel o tonos claros"></label><label class="field">Mensaje<textarea name="invitation_message" rows="5" maxlength="1500"></textarea></label><button type="button" class="justify-self-start text-sm font-bold text-violet" data-restore>Restaurar mensaje predeterminado</button><fieldset class="media-fields"><legend>Imagen decorativa</legend><label class="field">Archivo (JPG, PNG, WebP o GIF; máximo 5 MB)<input name="invitation_image" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></label><p class="media-current" data-current-image></p><p class="media-processing" data-image-processing role="status" hidden></p><label class="field">Posición<select name="invitation_image_position"><option value="top-left">Arriba a la izquierda</option><option value="top-right">Arriba a la derecha</option><option value="center">Al centro</option><option value="bottom-left">Abajo a la izquierda</option><option value="bottom-right">Abajo a la derecha</option></select></label><label class="media-remove"><input name="remove_invitation_image" type="checkbox"> Quitar la imagen actual</label><p class="text-xs text-slate-500">El fondo se elimina localmente con IA antes de subir la imagen. La primera vez se descargará el modelo.</p></fieldset><fieldset class="media-fields"><legend>Canción de fondo</legend><label class="field">Archivo (MP3, M4A, OGG o WAV; máximo 15 MB)<input name="invitation_audio" type="file" accept="audio/mpeg,audio/mp4,audio/ogg,audio/wav"></label><p class="media-current" data-current-audio></p><label class="media-remove"><input name="remove_invitation_audio" type="checkbox"> Quitar la canción actual</label><p class="text-xs text-slate-500">La canción se reproduce en bucle. Algunos navegadores la iniciarán con la primera interacción del invitado.</p></fieldset><div class="grid grid-cols-2 gap-3" data-colors></div><button class="button-primary" type="submit">Guardar invitación</button></form>`
+  designCard.innerHTML = `<h2 class="text-2xl font-bold">Personalizar invitación</h2><p class="text-sm text-slate-500">Los cambios se muestran antes de guardarlos.</p><form class="mt-6 grid gap-5" data-theme-form><label class="field">Código de vestimenta<input name="dress_code" maxlength="120" placeholder="Ej. Formal, coctel o tonos claros"></label><label class="field">Mensaje<textarea name="invitation_message" rows="5" maxlength="1500"></textarea></label><button type="button" class="justify-self-start text-sm font-bold text-violet" data-restore>Restaurar mensaje predeterminado</button><fieldset class="media-fields"><legend>Imagen decorativa</legend><label class="field">Archivo (JPG, PNG, WebP o GIF; máximo 5 MB)<input name="invitation_image" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></label><p class="media-current" data-current-image></p><p class="media-processing" data-image-processing role="status" hidden></p><label class="field">Posición<select name="invitation_image_position"><option value="top-left">Arriba a la izquierda</option><option value="top-right">Arriba a la derecha</option><option value="center">Al centro</option><option value="bottom-left">Abajo a la izquierda</option><option value="bottom-right">Abajo a la derecha</option></select></label><label class="media-remove"><input name="remove_invitation_image" type="checkbox"> Quitar la imagen actual</label><p class="text-xs text-slate-500">El fondo se elimina localmente con IA antes de subir la imagen. La primera vez se descargará el modelo.</p></fieldset><fieldset class="media-fields" data-character-controls><legend>Animaciones en invitación</legend><label class="field">Animación<select name="character_animation"><option value="none">Sin animación</option><option value="quinceanera">Quinceañera bailando</option></select></label><div class="character-color-grid" data-character-colors></div><p class="text-xs text-slate-500">La figura baila detrás del contenido para mantener el texto legible.</p></fieldset><fieldset class="media-fields"><legend>Canción de fondo</legend><label class="field">Archivo (MP3, M4A, OGG o WAV; máximo 15 MB)<input name="invitation_audio" type="file" accept="audio/mpeg,audio/mp4,audio/ogg,audio/wav"></label><p class="media-current" data-current-audio></p><label class="media-remove"><input name="remove_invitation_audio" type="checkbox"> Quitar la canción actual</label><p class="text-xs text-slate-500">La canción se reproduce en bucle. Algunos navegadores la iniciarán con la primera interacción del invitado.</p></fieldset><div class="grid grid-cols-2 gap-3" data-colors></div><button class="button-primary" type="submit">Guardar invitación</button></form>`
   const themeForm = designCard.querySelector('form'); themeForm.invitation_message.value = event.invitation_message || DEFAULT_INVITATION_MESSAGE; themeForm.dress_code.value = event.dress_code || ''
   themeForm.invitation_image_position.value = event.invitation_image_position || 'bottom-right'
   const currentImage = themeForm.querySelector('[data-current-image]')
@@ -274,6 +301,17 @@ export async function eventDetailPage(id) {
   }
   updateMediaStatus()
   const colors = designCard.querySelector('[data-colors]'); const theme = sanitizeTheme(event.invitation_theme)
+  themeForm.character_animation.value = theme.character_animation
+  const characterColors = themeForm.querySelector('[data-character-colors]')
+  ;[
+    ['quinceanera_dress_color', 'Color del vestido'],
+    ['quinceanera_skin_color', 'Tono de piel'],
+    ['quinceanera_hair_color', 'Color del cabello'],
+    ['quinceanera_crown_color', 'Color de la corona'],
+  ].forEach(([key, label]) => characterColors.append(createCharacterColorField(key, label, theme[key])))
+  const syncCharacterControls = () => { characterColors.hidden = themeForm.character_animation.value !== 'quinceanera' }
+  themeForm.character_animation.addEventListener('change', syncCharacterControls)
+  syncCharacterControls()
   THEME_FIELDS.forEach(([key, label]) => colors.append(createColorField(key, label, theme[key])))
   const backgroundControls = createBackgroundControls(theme)
   const animatedBackgroundControls = createAnimatedBackgroundControls(theme)
@@ -308,6 +346,7 @@ export async function eventDetailPage(id) {
     animatedBackgroundControls.sync()
     const safeTheme = applyTheme(preview, Object.fromEntries(new FormData(themeForm)))
     renderAnimatedBackground(preview, safeTheme.animation_style)
+    renderQuinceaneraAnimation(previewScene, safeTheme)
     renderDropCap(previewCopy, renderInvitationMessage(themeForm.invitation_message.value, invitationVariables(event, 'Invitado')))
     const selectedImage = processedImageFile
     const imageUrl = selectedImage ? localPreviewImageUrl : invitationMediaUrl(event.invitation_image_path, 'image')

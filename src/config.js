@@ -6,6 +6,9 @@ export const DEFAULT_THEME = Object.freeze({
   background_color_2: '#F9A8D4', background_color_3: '#D946EF',
   animation_style: 'none', animation_background_color: '#FFF1F2',
   animation_color_1: '#D946EF', animation_color_2: '#F9A8D4',
+  character_animation: 'none', quinceanera_dress_color: '#F4A7B9',
+  quinceanera_skin_color: '#D99572', quinceanera_hair_color: '#4A2C25',
+  quinceanera_crown_color: '#D4AF37',
   text_color: '#1F2937', title_color: '#701A75', button_color: '#BE185D',
   qr_background_color: '#FFF1F2', qr_card_color: '#FFFFFF',
 })

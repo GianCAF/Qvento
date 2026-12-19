@@ -7,6 +7,7 @@ import { DEFAULT_INVITATION_MESSAGE } from '../config.js'
 import { renderDropCap } from '../utils/editorial-text.js'
 import { renderAnimatedBackground } from '../components/animated-background.js'
 import { invitationMediaUrl } from '../services/invitation-media.js'
+import { renderQuinceaneraAnimation } from '../components/quinceanera-animation.js'
 
 function createArrowButton(direction) {
   const gradientId = `scene-arrow-gradient-${direction}`
@@ -94,6 +95,7 @@ export async function invitationPage(token) {
     card.append(label, heading)
     section.append(card)
     renderAnimatedBackground(section, theme.animation_style)
+    renderQuinceaneraAnimation(section, theme)
     track.append(section)
     return card
   }

@@ -39,5 +39,17 @@ describe('sanitizeTheme', () => {
     expect(theme.animation_color_1).toBe('#123ABC')
     expect(sanitizeTheme({ animation_style: 'url(javascript:1)' }).animation_style).toBe('none')
   })
+
+  it('acepta la quinceañera y sanea todos sus colores', () => {
+    const theme = sanitizeTheme({
+      character_animation: 'quinceanera',
+      quinceanera_dress_color: '#123abc',
+      quinceanera_skin_color: 'red',
+    })
+    expect(theme.character_animation).toBe('quinceanera')
+    expect(theme.quinceanera_dress_color).toBe('#123ABC')
+    expect(theme.quinceanera_skin_color).toBe('#D99572')
+    expect(sanitizeTheme({ character_animation: 'javascript:1' }).character_animation).toBe('none')
+  })
 })
 
