@@ -11,6 +11,7 @@ import { renderAnimatedBackground } from '../components/animated-background.js'
 import { createModal } from '../components/modal.js'
 import { renderQr, downloadQr } from '../components/qr-generator.js'
 import { showToast } from '../components/toast.js'
+import { invitationMediaUrl, removeInvitationMedia, uploadInvitationMedia, validateInvitationMedia } from '../services/invitation-media.js'
 
 function invitationModal(token, guestName) {
   const url = invitationUrl(token)
@@ -259,8 +260,18 @@ export async function eventDetailPage(id) {
   await refreshGuests()
 
   const designCard = document.createElement('article'); designCard.className = 'card'
-  designCard.innerHTML = `<h2 class="text-2xl font-bold">Personalizar invitación</h2><p class="text-sm text-slate-500">Los cambios se muestran antes de guardarlos.</p><form class="mt-6 grid gap-5" data-theme-form><label class="field">Código de vestimenta<input name="dress_code" maxlength="120" placeholder="Ej. Formal, coctel o tonos claros"></label><label class="field">Mensaje<textarea name="invitation_message" rows="5" maxlength="1500"></textarea></label><button type="button" class="justify-self-start text-sm font-bold text-violet" data-restore>Restaurar mensaje predeterminado</button><div class="grid grid-cols-2 gap-3" data-colors></div><button class="button-primary" type="submit">Guardar invitación</button></form>`
+  designCard.innerHTML = `<h2 class="text-2xl font-bold">Personalizar invitación</h2><p class="text-sm text-slate-500">Los cambios se muestran antes de guardarlos.</p><form class="mt-6 grid gap-5" data-theme-form><label class="field">Código de vestimenta<input name="dress_code" maxlength="120" placeholder="Ej. Formal, coctel o tonos claros"></label><label class="field">Mensaje<textarea name="invitation_message" rows="5" maxlength="1500"></textarea></label><button type="button" class="justify-self-start text-sm font-bold text-violet" data-restore>Restaurar mensaje predeterminado</button><fieldset class="media-fields"><legend>Imagen decorativa</legend><label class="field">Archivo (JPG, PNG, WebP o GIF; máximo 5 MB)<input name="invitation_image" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></label><p class="media-current" data-current-image></p><label class="field">Posición<select name="invitation_image_position"><option value="top-left">Arriba a la izquierda</option><option value="top-right">Arriba a la derecha</option><option value="center">Al centro</option><option value="bottom-left">Abajo a la izquierda</option><option value="bottom-right">Abajo a la derecha</option></select></label><label class="media-remove"><input name="remove_invitation_image" type="checkbox"> Quitar la imagen actual</label></fieldset><fieldset class="media-fields"><legend>Canción de fondo</legend><label class="field">Archivo (MP3, M4A, OGG o WAV; máximo 15 MB)<input name="invitation_audio" type="file" accept="audio/mpeg,audio/mp4,audio/ogg,audio/wav"></label><p class="media-current" data-current-audio></p><label class="media-remove"><input name="remove_invitation_audio" type="checkbox"> Quitar la canción actual</label><p class="text-xs text-slate-500">La invitación intentará reproducirla al abrirse y mostrará un control si el navegador requiere interacción.</p></fieldset><div class="grid grid-cols-2 gap-3" data-colors></div><button class="button-primary" type="submit">Guardar invitación</button></form>`
   const themeForm = designCard.querySelector('form'); themeForm.invitation_message.value = event.invitation_message || DEFAULT_INVITATION_MESSAGE; themeForm.dress_code.value = event.dress_code || ''
+  themeForm.invitation_image_position.value = event.invitation_image_position || 'bottom-right'
+  const currentImage = themeForm.querySelector('[data-current-image]')
+  const currentAudio = themeForm.querySelector('[data-current-audio]')
+  const updateMediaStatus = () => {
+    currentImage.textContent = event.invitation_image_path ? 'Hay una imagen guardada. Selecciona otra para reemplazarla.' : 'No hay una imagen guardada.'
+    currentAudio.textContent = event.invitation_audio_path ? 'Hay una canción guardada. Selecciona otra para reemplazarla.' : 'No hay una canción guardada.'
+    themeForm.remove_invitation_image.closest('label').hidden = !event.invitation_image_path
+    themeForm.remove_invitation_audio.closest('label').hidden = !event.invitation_audio_path
+  }
+  updateMediaStatus()
   const colors = designCard.querySelector('[data-colors]'); const theme = sanitizeTheme(event.invitation_theme)
   THEME_FIELDS.forEach(([key, label]) => colors.append(createColorField(key, label, theme[key])))
   const backgroundControls = createBackgroundControls(theme)
@@ -283,20 +294,89 @@ export async function eventDetailPage(id) {
   previewTitle.append(previewTitleTop, previewTitleBottom)
   const previewDivider = document.createElement('span'); previewDivider.className = 'scene-divider'; previewDivider.setAttribute('aria-hidden', 'true')
   const previewCopy = document.createElement('p'); previewCopy.className = 'preview-copy'
+  const previewDecoration = document.createElement('img'); previewDecoration.className = 'invitation-decoration'; previewDecoration.alt = ''
   previewCard.append(previewEyebrow, previewHonoree, previewTitle, previewDivider, previewCopy); previewScene.append(previewCard); preview.append(previewScene)
+  preview.append(previewDecoration)
+  let localPreviewImageUrl
   const updatePreview = () => {
     backgroundControls.sync()
     animatedBackgroundControls.sync()
     const safeTheme = applyTheme(preview, Object.fromEntries(new FormData(themeForm)))
     renderAnimatedBackground(preview, safeTheme.animation_style)
     renderDropCap(previewCopy, renderInvitationMessage(themeForm.invitation_message.value, invitationVariables(event, 'Invitado')))
+    const selectedImage = themeForm.invitation_image.files[0]
+    const imageUrl = selectedImage ? localPreviewImageUrl : invitationMediaUrl(event.invitation_image_path, 'image')
+    previewDecoration.src = imageUrl || ''
+    previewDecoration.hidden = !imageUrl || themeForm.remove_invitation_image.checked
+    previewDecoration.dataset.position = themeForm.invitation_image_position.value
   }
+  themeForm.invitation_image.addEventListener('change', () => {
+    const file = themeForm.invitation_image.files[0]
+    if (file) {
+      try { validateInvitationMedia(file, 'image') } catch (cause) { themeForm.invitation_image.value = ''; showToast(cause.message, 'error') }
+    }
+    if (localPreviewImageUrl) URL.revokeObjectURL(localPreviewImageUrl)
+    localPreviewImageUrl = themeForm.invitation_image.files[0] ? URL.createObjectURL(themeForm.invitation_image.files[0]) : null
+    updatePreview()
+  })
+  themeForm.invitation_audio.addEventListener('change', () => {
+    const file = themeForm.invitation_audio.files[0]
+    if (!file) return
+    try { validateInvitationMedia(file, 'audio') } catch (cause) { themeForm.invitation_audio.value = ''; showToast(cause.message, 'error') }
+  })
   themeForm.addEventListener('input', updatePreview); designCard.querySelector('[data-restore]').addEventListener('click', () => { themeForm.invitation_message.value = DEFAULT_INVITATION_MESSAGE; updatePreview() })
   openPreview.addEventListener('click', () => {
     updatePreview()
     createModal({ title: 'Previsualización de la invitación', content: preview, confirmLabel: 'Cerrar', dialogClass: 'preview-modal' })
   })
-  themeForm.addEventListener('submit', async (submitEvent) => { submitEvent.preventDefault(); try { const data = Object.fromEntries(new FormData(themeForm)); const invitation_message = optionalText(data.invitation_message, 1500); const dress_code = optionalText(data.dress_code, 120); delete data.invitation_message; delete data.dress_code; await updateEvent(id, { invitation_message, dress_code, invitation_theme: sanitizeTheme(data) }); showToast('Invitación guardada.', 'success') } catch (cause) { showToast(cause.message, 'error') } })
+  themeForm.addEventListener('submit', async (submitEvent) => {
+    submitEvent.preventDefault()
+    const button = themeForm.querySelector('[type="submit"]')
+    const data = Object.fromEntries(new FormData(themeForm))
+    const imageFile = themeForm.invitation_image.files[0]
+    const audioFile = themeForm.invitation_audio.files[0]
+    const uploaded = []
+    button.disabled = true
+    try {
+      const invitation_message = optionalText(data.invitation_message, 1500)
+      const dress_code = optionalText(data.dress_code, 120)
+      let imagePath = data.remove_invitation_image ? null : event.invitation_image_path
+      let audioPath = data.remove_invitation_audio ? null : event.invitation_audio_path
+      if (imageFile) { imagePath = await uploadInvitationMedia(id, imageFile, 'image'); uploaded.push([imagePath, 'image']) }
+      if (audioFile) { audioPath = await uploadInvitationMedia(id, audioFile, 'audio'); uploaded.push([audioPath, 'audio']) }
+      delete data.invitation_message
+      delete data.dress_code
+      const previousImagePath = event.invitation_image_path
+      const previousAudioPath = event.invitation_audio_path
+      await updateEvent(id, {
+        invitation_message,
+        dress_code,
+        invitation_theme: sanitizeTheme(data),
+        invitation_image_path: imagePath,
+        invitation_audio_path: audioPath,
+        invitation_image_position: data.invitation_image_position,
+      })
+      event.invitation_image_path = imagePath
+      event.invitation_audio_path = audioPath
+      event.invitation_image_position = data.invitation_image_position
+      const obsolete = []
+      if (previousImagePath && previousImagePath !== imagePath) obsolete.push(removeInvitationMedia(previousImagePath, 'image'))
+      if (previousAudioPath && previousAudioPath !== audioPath) obsolete.push(removeInvitationMedia(previousAudioPath, 'audio'))
+      await Promise.allSettled(obsolete)
+      themeForm.invitation_image.value = ''
+      themeForm.invitation_audio.value = ''
+      themeForm.remove_invitation_image.checked = false
+      themeForm.remove_invitation_audio.checked = false
+      if (localPreviewImageUrl) URL.revokeObjectURL(localPreviewImageUrl)
+      localPreviewImageUrl = null
+      updateMediaStatus()
+      updatePreview()
+      showToast('Invitación guardada.', 'success')
+    } catch (cause) {
+      await Promise.allSettled(uploaded.map(([path, kind]) => removeInvitationMedia(path, kind)))
+      showToast(cause.message, 'error')
+    } finally { button.disabled = false }
+  })
   updatePreview(); layout.append(guestsCard, designCard); return section
 }
 

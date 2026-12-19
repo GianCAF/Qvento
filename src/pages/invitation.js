@@ -6,6 +6,7 @@ import { renderQr } from '../components/qr-generator.js'
 import { DEFAULT_INVITATION_MESSAGE } from '../config.js'
 import { renderDropCap } from '../utils/editorial-text.js'
 import { renderAnimatedBackground } from '../components/animated-background.js'
+import { invitationMediaUrl } from '../services/invitation-media.js'
 
 function createArrowButton(direction) {
   const gradientId = `scene-arrow-gradient-${direction}`
@@ -56,6 +57,42 @@ export async function invitationPage(token) {
   const track = document.createElement('div')
   track.className = 'scene-track'
   main.append(track)
+
+  const imageUrl = invitationMediaUrl(data.invitation_image_path, 'image')
+  if (imageUrl) {
+    const decoration = document.createElement('img')
+    decoration.className = 'invitation-decoration'
+    decoration.dataset.position = data.invitation_image_position || 'bottom-right'
+    decoration.src = imageUrl
+    decoration.alt = ''
+    main.append(decoration)
+  }
+
+  const audioUrl = invitationMediaUrl(data.invitation_audio_path, 'audio')
+  if (audioUrl) {
+    const audio = document.createElement('audio')
+    audio.src = audioUrl
+    audio.loop = true
+    audio.preload = 'metadata'
+    const audioButton = document.createElement('button')
+    audioButton.type = 'button'
+    audioButton.className = 'invitation-audio-control'
+    audioButton.setAttribute('aria-label', 'Reproducir música de fondo')
+    audioButton.setAttribute('aria-pressed', 'false')
+    const syncAudioButton = () => {
+      const playing = !audio.paused
+      audioButton.textContent = playing ? '❚❚ Música' : '♪ Música'
+      audioButton.setAttribute('aria-label', playing ? 'Pausar música de fondo' : 'Reproducir música de fondo')
+      audioButton.setAttribute('aria-pressed', String(playing))
+    }
+    const play = async () => { try { await audio.play() } catch { /* El navegador requiere interacción. */ } finally { syncAudioButton() } }
+    audioButton.addEventListener('click', async () => { if (audio.paused) await play(); else audio.pause(); syncAudioButton() })
+    audio.addEventListener('play', syncAudioButton)
+    audio.addEventListener('pause', syncAudioButton)
+    main.append(audio, audioButton)
+    window.setTimeout(play, 0)
+    main.addEventListener('pointerdown', (event) => { if (event.target !== audioButton && audio.paused) play() }, { once: true })
+  }
 
   const scene = (eyebrow, title) => {
     const section = document.createElement('section')

@@ -58,8 +58,14 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 .empty-state { border: 1px dashed #cbd5e1; border-radius: 1rem; padding: 2rem; color: #64748b; text-align: center; }
 .color-field { display: flex; align-items: center; justify-content: space-between; gap: .75rem; border: 1px solid #e2e8f0; border-radius: .8rem; padding: .7rem; font-size: .78rem; font-weight: 700; }
 .color-field input { width: 2.5rem; height: 2rem; border: 0; background: transparent; }
+.media-fields { display: grid; gap: .9rem; min-width: 0; border: 1px solid #e2e8f0; border-radius: 1rem; padding: 1rem; }
+.media-fields legend { padding-inline: .35rem; color: #334155; font-size: .9rem; font-weight: 800; }
+.media-current { color: #64748b; font-size: .75rem; }
+.media-remove { display: flex; align-items: center; gap: .55rem; color: #9f1239; font-size: .8rem; font-weight: 700; }
+.media-remove input { width: 1rem; height: 1rem; accent-color: #be123c; }
 .invitation-preview { position: relative; min-height: 20rem; overflow: hidden; border-radius: 1.2rem; background-color: var(--qv-background); background-image: var(--qv-background-design, none); background-position: center; background-size: cover; }
 .invitation-preview.has-animated-background { background-color: var(--qv-animation-background); background-image: none; }
+.invitation-preview .invitation-decoration { position: absolute; }
 .invitation-preview-scene { position: relative; z-index: 1; min-height: 20rem; display: grid; place-items: center; padding: 1.5rem; }
 .invitation-preview-card { position: relative; z-index: 2; width: min(100%, 30rem); display: grid; justify-items: center; gap: 1rem; border: 1px solid color-mix(in srgb, var(--qv-primary), transparent 70%); border-radius: 1.5rem; padding: clamp(1.5rem, 5vw, 2.5rem); background: color-mix(in srgb, var(--qv-qr-card), transparent 8%); box-shadow: 0 20px 50px color-mix(in srgb, var(--qv-primary), transparent 78%); text-align: center; }
 .invitation-preview-card h3 { max-width: 100%; color: var(--qv-title); font-size: clamp(1.6rem, 5vw, 2.5rem); line-height: 1.05; font-weight: 800; overflow-wrap: anywhere; }

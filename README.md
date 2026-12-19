@@ -4,7 +4,7 @@ Plataforma de invitaciones digitales reutilizables y control de acceso QR de un 
 
 ## Estado de esta primera versión
 
-Incluye autenticación por roles, paneles de superadministrador y administrador, eventos, invitados, importación CSV, temas, invitaciones públicas animadas, emisión de tokens, QR, recepcionistas, lector con cámara, prevalidación, check-in atómico, bitácora y estadísticas. Las operaciones dependen de un proyecto Supabase configurado; no hay datos simulados ni una clave administrativa en el navegador.
+Incluye autenticación por roles, paneles de superadministrador y administrador, eventos, invitados, importación CSV, temas, invitaciones públicas animadas con imagen decorativa y música de fondo, emisión de tokens, QR, recepcionistas, lector con cámara, prevalidación, check-in atómico, bitácora y estadísticas. Las operaciones dependen de un proyecto Supabase configurado; no hay datos simulados ni una clave administrativa en el navegador.
 
 ## Requisitos
 
@@ -35,7 +35,7 @@ La `service_role` nunca debe colocarse en `.env` del frontend.
 1. Crea un proyecto en [Supabase](https://supabase.com/dashboard).
 2. Instala la CLI y autentícate con `supabase login`.
 3. Vincula el directorio: `supabase link --project-ref TU_PROJECT_REF`.
-4. Ejecuta `supabase db push`. Esto aplica `supabase/migrations/202610270001_initial_schema.sql`.
+4. Ejecuta `supabase db push`. Esto aplica todas las migraciones pendientes de `supabase/migrations` y crea también los buckets de medios de las invitaciones.
 5. Despliega funciones:
 
 ```bash
@@ -71,6 +71,8 @@ Activa el proveedor Email. Las cuentas se crean mediante invitación; no existe 
 `issue_guest_invitation` crea 32 bytes aleatorios, guarda SHA-256 y devuelve el token una sola vez. El administrador debe copiar o compartir el enlace al generarlo. Un token perdido no se puede reconstruir; se regenera, invalidando el anterior.
 
 Abrir `/invitacion/TOKEN` solo lee datos mínimos. El lector usa `prevalidate_invitation`; únicamente `confirm_guest_check_in` marca el acceso como utilizado. La actualización condicional hace que dos confirmaciones simultáneas no puedan aprobar la misma entrada.
+
+La personalización del evento admite una imagen JPG, PNG, WebP o GIF de hasta 5 MB, colocada en una de cinco posiciones, y una canción MP3, M4A, OGG o WAV de hasta 15 MB. El navegador intentará reproducir la música al abrir la invitación; cuando sus políticas bloqueen el inicio automático, el invitado puede activarla con el control visible.
 
 ## Importar invitados
 
