@@ -12,6 +12,8 @@ describe('renderInvitationOpener', () => {
     const opener = renderInvitationOpener(main, { onOpen, onOpened })
     const button = opener.querySelector('button')
     expect(button.textContent).toContain('Toca para abrir tu invitación')
+    expect(opener.querySelector('.envelope-filigree')).not.toBeNull()
+    expect(opener.querySelector('.envelope-seal svg')).not.toBeNull()
     button.click()
     expect(onOpen).toHaveBeenCalledOnce()
     expect(opener.classList.contains('is-opening')).toBe(true)
