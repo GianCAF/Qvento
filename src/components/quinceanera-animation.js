@@ -17,30 +17,44 @@ export function renderQuinceaneraAnimation(container, theme = {}) {
   Object.entries(COLOR_FIELDS).forEach(([property, [key, fallback]]) => {
     layer.style.setProperty(property, isHexColor(theme[key]) ? theme[key].toUpperCase() : fallback)
   })
-  layer.innerHTML = `<svg class="qv-quinceanera" viewBox="0 0 220 360" focusable="false">
-    <ellipse class="qv-dancer-shadow" cx="110" cy="342" rx="78" ry="11" />
+  layer.innerHTML = `<svg class="qv-quinceanera" viewBox="0 0 300 480" focusable="false">
+    <defs>
+      <linearGradient id="qv-dress-gradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="qv-dress-stop-light"/><stop offset=".55" class="qv-dress-stop"/><stop offset="1" class="qv-dress-stop-shadow"/></linearGradient>
+      <linearGradient id="qv-hair-gradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="qv-hair-stop-light"/><stop offset="1" class="qv-hair-stop"/></linearGradient>
+    </defs>
+    <ellipse class="qv-dancer-shadow" cx="150" cy="458" rx="105" ry="14" />
+    <g class="qv-dancer-sparkles"><path d="m42 244 4 9 9 4-9 4-4 9-4-9-9-4 9-4Zm218-79 3 7 7 3-7 3-3 7-3-7-7-3 7-3Zm-9 173 4 9 9 4-9 4-4 9-4-9-9-4 9-4Z"/><circle cx="48" cy="318" r="3"/><circle cx="256" cy="280" r="3"/></g>
     <g class="qv-dancer-body">
-      <path class="qv-hair-back" d="M71 108c-15 30-13 83 4 112l31-20 36 20c18-34 19-83 4-114-12-25-62-25-75 2Z" />
+      <path class="qv-hair-back" d="M95 111c-28 36-31 104-8 145 12 21 32 25 59 14 25 14 51 10 65-13 26-43 21-116-7-151-24-30-83-27-109 5Z" />
+      <path class="qv-hair-highlight" d="M102 121c-19 38-20 88-4 121M119 105c-16 47-12 103 3 142M196 119c18 42 16 91-1 127" />
       <g class="qv-dancer-head">
-        <ellipse class="qv-skin" cx="109" cy="91" rx="37" ry="43" />
-        <path class="qv-hair" d="M73 88c1-39 24-55 50-50 22 4 36 23 31 50-11-5-18-15-22-28-14 17-33 28-59 28Z" />
-        <path class="qv-hair" d="M74 83c-7 17-3 37 9 48l7-13c-8-13-9-24-5-34Z" />
-        <path class="qv-hair" d="M150 81c9 18 5 38-6 50l-8-13c8-13 9-25 4-35Z" />
+        <circle class="qv-skin qv-ear" cx="102" cy="123" r="12"/><circle class="qv-skin qv-ear" cx="200" cy="123" r="12"/>
+        <ellipse class="qv-skin qv-face" cx="151" cy="111" rx="52" ry="61" />
+        <path class="qv-hair" d="M99 104c-1-51 31-75 67-67 31 7 48 34 38 72-17-6-27-20-33-39-17 22-41 34-72 34Z" />
+        <path class="qv-hair qv-side-curl" d="M102 95c-14 22-11 50 5 67l11-15c-11-18-12-34-5-50Z" />
+        <path class="qv-hair qv-side-curl" d="M198 94c14 23 11 51-5 69l-11-16c11-17 12-34 5-50Z" />
+        <g class="qv-face-details"><path class="qv-brow" d="M119 105c8-7 17-7 25-1M161 104c8-6 17-5 23 2"/><path class="qv-eye" d="M120 119c7 7 15 7 22 0M161 119c7 7 15 7 21 0"/><path class="qv-nose" d="M153 121c-2 10-1 15 5 17"/><path class="qv-smile" d="M137 146c10 11 24 11 34 0"/><ellipse class="qv-cheek" cx="119" cy="137" rx="10" ry="6"/><ellipse class="qv-cheek" cx="184" cy="137" rx="10" ry="6"/></g>
         <g class="qv-crown">
-          <path d="M79 51 89 28l18 20 14-30 14 30 18-20 3 27Z" />
-          <path d="M82 55c22-7 45-7 69 0" />
+          <path d="M104 55c11-21 21-22 31-2 5-28 16-38 26-4 11-22 23-20 33 5" />
+          <path d="M108 58c25-9 52-9 80 0"/><circle cx="119" cy="45" r="5"/><circle cx="149" cy="32" r="6"/><circle cx="179" cy="44" r="5"/>
         </g>
       </g>
-      <path class="qv-skin" d="M98 126h23v30H98z" />
-      <g class="qv-arm qv-arm-left"><path d="M91 153c-22 7-31 28-43 50-7 13-16 17-24 10" /></g>
-      <g class="qv-arm qv-arm-right"><path d="M128 153c22 7 29 29 43 48 8 11 17 13 24 4" /></g>
-      <path class="qv-dress-bodice" d="M83 143c15-9 39-9 54 0l8 66H75Z" />
+      <path class="qv-skin qv-neck" d="M136 162h30l5 30h-40Z" />
+      <path class="qv-necklace" d="M126 183c14 17 34 17 50 0"/><circle class="qv-necklace-jewel" cx="151" cy="199" r="5"/>
+      <g class="qv-arm qv-arm-left"><path d="M116 198c-26 12-34 39-49 66-9 16-20 21-31 12" /></g>
+      <g class="qv-arm qv-arm-right"><path d="M183 198c27 11 36 40 54 63 11 14 24 17 34 6" /></g>
+      <path class="qv-dress-bodice" d="M111 184c11-9 25-6 39 5 14-11 29-14 41-5l8 86H101Z" />
+      <path class="qv-bodice-panel" d="M150 190v75M112 193c11 16 22 22 38 22 16 0 28-7 40-23" />
+      <path class="qv-waist-band" d="M101 258c31 10 65 10 98 0l3 17c-34 12-69 12-104 0Z"/>
       <g class="qv-dress-skirt">
-        <path class="qv-dress-main" d="M76 194c-12 36-33 77-54 136 51 18 125 18 176 0-22-58-42-101-55-136-18 13-48 13-67 0Z" />
-        <path class="qv-dress-layer" d="M68 225c22 15 61 18 84 0l17 37c-34 19-84 18-118 0Z" />
-        <path class="qv-dress-layer" d="M45 276c40 20 91 21 130 0l15 39c-47 22-111 21-157 0Z" />
-        <path class="qv-dress-highlight" d="M107 210c-9 45-12 84-8 120M77 218c-15 39-25 73-27 99M139 218c16 38 25 72 29 99" />
+        <path class="qv-dress-main" d="M99 267c-18 44-49 97-77 165 69 25 187 25 256 0-29-68-60-122-78-165-25 17-76 17-101 0Z" />
+        <path class="qv-dress-layer qv-dress-layer-top" d="M91 279c25 30 92 34 119 0l25 56c-43 27-126 26-170 0Z" />
+        <path class="qv-dress-layer qv-dress-layer-middle" d="M62 333c50 31 126 33 177 0l23 54c-61 32-163 31-224 0Z" />
+        <path class="qv-dress-layer qv-dress-layer-bottom" d="M37 389c65 33 162 34 227 0l14 43c-69 25-187 25-256 0Z" />
+        <path class="qv-dress-highlight" d="M150 280c-12 62-15 111-9 153M106 284c-24 58-38 105-41 143M195 284c24 57 38 104 42 143" />
+        <g class="qv-dress-glitter"><path d="m99 319 3 7 7 3-7 3-3 7-3-7-7-3 7-3Zm89 42 4 9 9 4-9 4-4 9-4-9-9-4 9-4Zm-73 35 3 7 7 3-7 3-3 7-3-7-7-3 7-3Zm91-81 2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/><circle cx="79" cy="365" r="2"/><circle cx="224" cy="411" r="2"/><circle cx="159" cy="337" r="2"/></g>
       </g>
+      <g class="qv-bouquet"><path class="qv-bouquet-stems" d="M130 264c8 22 11 39 11 51M150 263c-2 25-2 40-1 55M166 264c-7 20-10 37-11 51"/><path class="qv-bouquet-leaf" d="M126 262c-14-1-20-9-20-21 13 0 22 6 25 17M165 261c15-2 22-10 22-23-14 1-23 8-27 19M139 251c-8-12-5-23 5-31 8 10 9 21 2 31"/><g class="qv-bouquet-flowers"><circle cx="126" cy="248" r="13"/><circle cx="147" cy="240" r="15"/><circle cx="169" cy="250" r="13"/><circle cx="146" cy="260" r="14"/></g><g class="qv-flower-centers"><circle cx="126" cy="248" r="4"/><circle cx="147" cy="240" r="5"/><circle cx="169" cy="250" r="4"/><circle cx="146" cy="260" r="4"/></g></g>
     </g>
   </svg>`
   container.append(layer)
