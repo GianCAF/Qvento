@@ -1,0 +1,32 @@
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { JSDOM } from 'jsdom'
+
+vi.mock('../services/guests.js', () => ({
+  getPublicInvitation: vi.fn().mockResolvedValue({
+    guest_name: 'Invitada', party_size: 1, event_name: 'Mis quince años', celebrant_name: 'María',
+    event_date: '2027-03-20T20:00:00.000Z', event_address: 'Salón de fiestas', event_description: null,
+    dress_code: null, invitation_message: 'Te espero', invitation_theme: {}, invitation_audio_path: null,
+    invitation_image_path: 'evento/decorativa.webp', invitation_image_position: 'bottom-right', access_status: 'available',
+  }),
+}))
+vi.mock('../services/invitation-media.js', () => ({ invitationMediaUrl: vi.fn((path, kind) => kind === 'image' && path ? 'https://qvento.test/decorativa.webp' : null) }))
+vi.mock('../components/qr-generator.js', () => ({ renderQr: vi.fn().mockResolvedValue(undefined) }))
+
+describe('invitationPage', () => {
+  afterEach(() => vi.unstubAllGlobals())
+
+  it('muestra el sobre sellado antes del contenido', async () => {
+    const dom = new JSDOM('<!doctype html><html><body><div id="app"></div></body></html>', { url: 'https://qvento.test' })
+    vi.stubGlobal('window', dom.window)
+    vi.stubGlobal('document', dom.window.document)
+    vi.stubGlobal('ResizeObserver', class { observe() {} })
+    dom.window.requestAnimationFrame = (callback) => callback()
+    const { invitationPage } = await import('./invitation.js')
+    const main = await invitationPage('a'.repeat(64))
+    expect(main.classList.contains('is-sealed')).toBe(true)
+    expect(main.querySelector('.invitation-opener')).not.toBeNull()
+    expect(main.querySelector('.invitation-opener-message').textContent).toBe('Toca para abrir tu invitación')
+    expect(main.querySelector('.invitation-decoration')).toBeNull()
+    expect(dom.window.document.querySelector('body > .invitation-decoration')).not.toBeNull()
+  })
+})

@@ -44,20 +44,20 @@ html.invitation-page-root.has-animated-background body {
 .invitation-opener-button { position: relative; z-index: 1; display: grid; justify-items: center; width: min(100%, 28rem); border: 0; padding: 0; background: transparent; color: var(--qv-text); cursor: pointer; }
 .invitation-opener-button:disabled { opacity: 1; }
 .envelope-stage { position: relative; display: block; width: min(21rem, 82vw); height: min(17rem, 66vw); max-height: 17rem; perspective: 900px; }
-.envelope-shadow { position: absolute; right: 9%; bottom: 5%; left: 9%; height: 1.6rem; border-radius: 50%; background: color-mix(in srgb, var(--qv-primary), transparent 75%); filter: blur(.75rem); transition: transform .8s ease, opacity .8s ease; }
-.invitation-envelope { position: absolute; right: 7%; bottom: 10%; left: 7%; height: 10.5rem; filter: drop-shadow(0 1.5rem 1.5rem color-mix(in srgb, var(--qv-primary), transparent 72%)); transform-origin: 50% 100%; animation: qv-envelope-float 2.6s ease-in-out infinite; }
+.envelope-shadow { position: absolute; right: 8%; bottom: 4%; left: 8%; height: 1.8rem; border-radius: 50%; background: color-mix(in srgb, var(--qv-primary), transparent 62%); filter: blur(.8rem); transition: transform .8s ease, opacity .8s ease; }
+.invitation-envelope { position: absolute; right: 7%; bottom: 10%; left: 7%; height: 10.5rem; border-radius: .45rem; background: #fff; filter: drop-shadow(0 1.2rem 1.35rem rgb(15 23 42 / .22)) drop-shadow(0 0 .2rem color-mix(in srgb, var(--qv-primary), transparent 38%)); transform-origin: 50% 100%; animation: qv-envelope-float 2.6s ease-in-out infinite; }
 .envelope-back { position: absolute; z-index: 0; inset: 0; border: 1px solid color-mix(in srgb, var(--qv-primary), transparent 76%); border-radius: .45rem; background: #fff; }
 .envelope-letter { position: absolute; z-index: 1; right: 8%; bottom: .8rem; left: 8%; height: 9rem; display: grid; place-items: center; border: 1px solid color-mix(in srgb, var(--qv-primary), transparent 78%); border-radius: .35rem; background: #fff; box-shadow: 0 .3rem 1rem rgb(15 23 42 / .08); transition: transform .85s cubic-bezier(.2,.75,.2,1); }
 .envelope-letter::before { content: ""; position: absolute; inset: .7rem; border: 1px solid color-mix(in srgb, var(--qv-primary), transparent 80%); }
 .envelope-letter-mark { display: grid; place-items: center; width: 3.4rem; aspect-ratio: 1; border: 1px solid color-mix(in srgb, var(--qv-primary), transparent 45%); border-radius: 50%; color: var(--qv-primary); font-family: "Cormorant Garamond", Georgia, serif; font-size: 2rem; font-weight: 600; }
 .envelope-body { position: absolute; z-index: 3; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.envelope-body-paper { fill: #fff; stroke: color-mix(in srgb, var(--qv-primary), transparent 78%); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
-.envelope-body-fold { fill: none; stroke: color-mix(in srgb, var(--qv-primary), transparent 80%); stroke-width: 1.25; vector-effect: non-scaling-stroke; }
+.envelope-body-paper { fill: #fff; stroke: color-mix(in srgb, var(--qv-primary), transparent 52%); stroke-width: 1.65; vector-effect: non-scaling-stroke; }
+.envelope-body-fold { fill: none; stroke: color-mix(in srgb, var(--qv-primary), transparent 68%); stroke-width: 1.35; vector-effect: non-scaling-stroke; }
 .envelope-body-fold-secondary { fill: none; stroke: color-mix(in srgb, var(--qv-primary), transparent 91%); stroke-width: .85; vector-effect: non-scaling-stroke; }
 .envelope-flap { position: absolute; z-index: 5; inset: 0 0 auto; height: 10.2rem; transform-origin: 50% 0; transition: transform .7s cubic-bezier(.3,.7,.25,1), z-index 0s .35s; backface-visibility: hidden; }
-.envelope-flap-art { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 .28rem .2rem rgb(15 23 42 / .12)); }
-.envelope-flap-paper { fill: #fff; stroke: color-mix(in srgb, var(--qv-primary), transparent 74%); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
-.envelope-filigree { fill: none; stroke: color-mix(in srgb, var(--qv-primary), transparent 40%); stroke-width: 2.35; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1px 0 white) drop-shadow(0 -1px 0 rgb(15 23 42 / .07)); }
+.envelope-flap-art { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 .36rem .25rem rgb(15 23 42 / .18)); }
+.envelope-flap-paper { fill: #fff; stroke: color-mix(in srgb, var(--qv-primary), transparent 48%); stroke-width: 1.7; vector-effect: non-scaling-stroke; }
+.envelope-filigree { fill: none; stroke: color-mix(in srgb, var(--qv-primary), transparent 28%); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1px 0 white) drop-shadow(0 -1px 0 rgb(15 23 42 / .1)); }
 .envelope-filigree-side { opacity: .86; }
 .envelope-filigree-center { stroke-width: 2.8; }
 .envelope-seal { position: absolute; z-index: 6; top: 7.35rem; left: 50%; display: grid; place-items: center; width: 3rem; aspect-ratio: 1; border: .16rem solid color-mix(in srgb, var(--qv-primary), #000 14%); border-radius: 50%; background: var(--qv-primary); box-shadow: inset 0 0 0 .15rem color-mix(in srgb, var(--qv-primary), white 30%), 0 .35rem .7rem color-mix(in srgb, var(--qv-primary), transparent 65%); transform: translateX(-50%); transition: opacity .25s ease, transform .4s ease; }
