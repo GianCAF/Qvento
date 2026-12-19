@@ -72,7 +72,9 @@ Activa el proveedor Email. Las cuentas se crean mediante invitación; no existe 
 
 Abrir `/invitacion/TOKEN` solo lee datos mínimos. El lector usa `prevalidate_invitation`; únicamente `confirm_guest_check_in` marca el acceso como utilizado. La actualización condicional hace que dos confirmaciones simultáneas no puedan aprobar la misma entrada.
 
-La personalización del evento admite una imagen JPG, PNG, WebP o GIF de hasta 5 MB, colocada en una de cinco posiciones, y una canción MP3, M4A, OGG o WAV de hasta 15 MB. El navegador intentará reproducir la música al abrir la invitación; cuando sus políticas bloqueen el inicio automático, el invitado puede activarla con el control visible.
+La personalización del evento admite una imagen JPG, PNG, WebP o GIF de hasta 5 MB, colocada en una de cinco posiciones, y una canción MP3, M4A, OGG o WAV de hasta 15 MB. El fondo de la imagen se elimina localmente en el navegador antes de subir el resultado. La música permanece en bucle y, cuando el navegador bloquea el inicio automático, comienza con la primera interacción del invitado.
+
+La eliminación de fondos utiliza [`@imgly/background-removal`](https://github.com/imgly/background-removal-js) sin modificaciones, distribuido bajo AGPL-3.0. La inferencia ocurre en el dispositivo; los recursos del modelo y WebAssembly se descargan del alojamiento predeterminado de IMG.LY la primera vez y se guardan en caché.
 
 ## Importar invitados
 

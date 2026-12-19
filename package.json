@@ -11,8 +11,10 @@
     "test:watch": "cross-env TEMP=.vitest-temp TMP=.vitest-temp TMPDIR=.vitest-temp vitest"
   },
   "dependencies": {
+    "@imgly/background-removal": "^1.7.0",
     "@supabase/supabase-js": "^2.76.1",
     "html5-qrcode": "^2.3.8",
+    "onnxruntime-web": "^1.21.0",
     "qrcode": "^1.5.4"
   },
   "devDependencies": {
@@ -24,4 +26,3 @@
     "vitest": "^4.0.4"
   }
 }
-

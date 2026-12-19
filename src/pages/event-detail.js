@@ -12,6 +12,7 @@ import { createModal } from '../components/modal.js'
 import { renderQr, downloadQr } from '../components/qr-generator.js'
 import { showToast } from '../components/toast.js'
 import { invitationMediaUrl, removeInvitationMedia, uploadInvitationMedia, validateInvitationMedia } from '../services/invitation-media.js'
+import { removeImageBackground } from '../services/background-removal.js'
 
 function invitationModal(token, guestName) {
   const url = invitationUrl(token)
@@ -260,7 +261,7 @@ export async function eventDetailPage(id) {
   await refreshGuests()
 
   const designCard = document.createElement('article'); designCard.className = 'card'
-  designCard.innerHTML = `<h2 class="text-2xl font-bold">Personalizar invitación</h2><p class="text-sm text-slate-500">Los cambios se muestran antes de guardarlos.</p><form class="mt-6 grid gap-5" data-theme-form><label class="field">Código de vestimenta<input name="dress_code" maxlength="120" placeholder="Ej. Formal, coctel o tonos claros"></label><label class="field">Mensaje<textarea name="invitation_message" rows="5" maxlength="1500"></textarea></label><button type="button" class="justify-self-start text-sm font-bold text-violet" data-restore>Restaurar mensaje predeterminado</button><fieldset class="media-fields"><legend>Imagen decorativa</legend><label class="field">Archivo (JPG, PNG, WebP o GIF; máximo 5 MB)<input name="invitation_image" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></label><p class="media-current" data-current-image></p><label class="field">Posición<select name="invitation_image_position"><option value="top-left">Arriba a la izquierda</option><option value="top-right">Arriba a la derecha</option><option value="center">Al centro</option><option value="bottom-left">Abajo a la izquierda</option><option value="bottom-right">Abajo a la derecha</option></select></label><label class="media-remove"><input name="remove_invitation_image" type="checkbox"> Quitar la imagen actual</label></fieldset><fieldset class="media-fields"><legend>Canción de fondo</legend><label class="field">Archivo (MP3, M4A, OGG o WAV; máximo 15 MB)<input name="invitation_audio" type="file" accept="audio/mpeg,audio/mp4,audio/ogg,audio/wav"></label><p class="media-current" data-current-audio></p><label class="media-remove"><input name="remove_invitation_audio" type="checkbox"> Quitar la canción actual</label><p class="text-xs text-slate-500">La invitación intentará reproducirla al abrirse y mostrará un control si el navegador requiere interacción.</p></fieldset><div class="grid grid-cols-2 gap-3" data-colors></div><button class="button-primary" type="submit">Guardar invitación</button></form>`
+  designCard.innerHTML = `<h2 class="text-2xl font-bold">Personalizar invitación</h2><p class="text-sm text-slate-500">Los cambios se muestran antes de guardarlos.</p><form class="mt-6 grid gap-5" data-theme-form><label class="field">Código de vestimenta<input name="dress_code" maxlength="120" placeholder="Ej. Formal, coctel o tonos claros"></label><label class="field">Mensaje<textarea name="invitation_message" rows="5" maxlength="1500"></textarea></label><button type="button" class="justify-self-start text-sm font-bold text-violet" data-restore>Restaurar mensaje predeterminado</button><fieldset class="media-fields"><legend>Imagen decorativa</legend><label class="field">Archivo (JPG, PNG, WebP o GIF; máximo 5 MB)<input name="invitation_image" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></label><p class="media-current" data-current-image></p><p class="media-processing" data-image-processing role="status" hidden></p><label class="field">Posición<select name="invitation_image_position"><option value="top-left">Arriba a la izquierda</option><option value="top-right">Arriba a la derecha</option><option value="center">Al centro</option><option value="bottom-left">Abajo a la izquierda</option><option value="bottom-right">Abajo a la derecha</option></select></label><label class="media-remove"><input name="remove_invitation_image" type="checkbox"> Quitar la imagen actual</label><p class="text-xs text-slate-500">El fondo se elimina localmente con IA antes de subir la imagen. La primera vez se descargará el modelo.</p></fieldset><fieldset class="media-fields"><legend>Canción de fondo</legend><label class="field">Archivo (MP3, M4A, OGG o WAV; máximo 15 MB)<input name="invitation_audio" type="file" accept="audio/mpeg,audio/mp4,audio/ogg,audio/wav"></label><p class="media-current" data-current-audio></p><label class="media-remove"><input name="remove_invitation_audio" type="checkbox"> Quitar la canción actual</label><p class="text-xs text-slate-500">La canción se reproduce en bucle. Algunos navegadores la iniciarán con la primera interacción del invitado.</p></fieldset><div class="grid grid-cols-2 gap-3" data-colors></div><button class="button-primary" type="submit">Guardar invitación</button></form>`
   const themeForm = designCard.querySelector('form'); themeForm.invitation_message.value = event.invitation_message || DEFAULT_INVITATION_MESSAGE; themeForm.dress_code.value = event.dress_code || ''
   themeForm.invitation_image_position.value = event.invitation_image_position || 'bottom-right'
   const currentImage = themeForm.querySelector('[data-current-image]')
@@ -298,25 +299,52 @@ export async function eventDetailPage(id) {
   previewCard.append(previewEyebrow, previewHonoree, previewTitle, previewDivider, previewCopy); previewScene.append(previewCard); preview.append(previewScene)
   preview.append(previewDecoration)
   let localPreviewImageUrl
+  let processedImageFile
+  let imageProcessing = false
+  let imageProcessingRun = 0
+  const processingStatus = themeForm.querySelector('[data-image-processing]')
   const updatePreview = () => {
     backgroundControls.sync()
     animatedBackgroundControls.sync()
     const safeTheme = applyTheme(preview, Object.fromEntries(new FormData(themeForm)))
     renderAnimatedBackground(preview, safeTheme.animation_style)
     renderDropCap(previewCopy, renderInvitationMessage(themeForm.invitation_message.value, invitationVariables(event, 'Invitado')))
-    const selectedImage = themeForm.invitation_image.files[0]
+    const selectedImage = processedImageFile
     const imageUrl = selectedImage ? localPreviewImageUrl : invitationMediaUrl(event.invitation_image_path, 'image')
     previewDecoration.src = imageUrl || ''
     previewDecoration.hidden = !imageUrl || themeForm.remove_invitation_image.checked
     previewDecoration.dataset.position = themeForm.invitation_image_position.value
   }
-  themeForm.invitation_image.addEventListener('change', () => {
+  themeForm.invitation_image.addEventListener('change', async () => {
+    const run = ++imageProcessingRun
     const file = themeForm.invitation_image.files[0]
-    if (file) {
-      try { validateInvitationMedia(file, 'image') } catch (cause) { themeForm.invitation_image.value = ''; showToast(cause.message, 'error') }
-    }
     if (localPreviewImageUrl) URL.revokeObjectURL(localPreviewImageUrl)
-    localPreviewImageUrl = themeForm.invitation_image.files[0] ? URL.createObjectURL(themeForm.invitation_image.files[0]) : null
+    localPreviewImageUrl = null
+    processedImageFile = null
+    processingStatus.hidden = true
+    if (!file) { updatePreview(); return }
+    try {
+      validateInvitationMedia(file, 'image')
+      imageProcessing = true
+      processingStatus.hidden = false
+      processingStatus.textContent = 'Preparando el modelo para quitar el fondo…'
+      const result = await removeImageBackground(file, ({ current, total }) => {
+        if (run !== imageProcessingRun || !total) return
+        processingStatus.textContent = `Quitando el fondo… ${Math.min(100, Math.round((current / total) * 100))}%`
+      })
+      if (run !== imageProcessingRun) return
+      validateInvitationMedia(result, 'image')
+      processedImageFile = result
+      localPreviewImageUrl = URL.createObjectURL(result)
+      processingStatus.textContent = 'Fondo eliminado. La vista previa ya muestra el resultado.'
+    } catch (cause) {
+      if (run !== imageProcessingRun) return
+      themeForm.invitation_image.value = ''
+      processingStatus.textContent = 'No fue posible quitar el fondo. Selecciona otra imagen o inténtalo de nuevo.'
+      showToast(cause.message, 'error')
+    } finally {
+      if (run === imageProcessingRun) imageProcessing = false
+    }
     updatePreview()
   })
   themeForm.invitation_audio.addEventListener('change', () => {
@@ -333,11 +361,13 @@ export async function eventDetailPage(id) {
     submitEvent.preventDefault()
     const button = themeForm.querySelector('[type="submit"]')
     const data = Object.fromEntries(new FormData(themeForm))
-    const imageFile = themeForm.invitation_image.files[0]
+    const imageFile = processedImageFile
     const audioFile = themeForm.invitation_audio.files[0]
     const uploaded = []
     button.disabled = true
     try {
+      if (imageProcessing) throw new Error('Espera a que termine la eliminación del fondo.')
+      if (themeForm.invitation_image.files[0] && !imageFile) throw new Error('La imagen todavía no está lista para guardarse.')
       const invitation_message = optionalText(data.invitation_message, 1500)
       const dress_code = optionalText(data.dress_code, 120)
       let imagePath = data.remove_invitation_image ? null : event.invitation_image_path
@@ -364,9 +394,11 @@ export async function eventDetailPage(id) {
       if (previousAudioPath && previousAudioPath !== audioPath) obsolete.push(removeInvitationMedia(previousAudioPath, 'audio'))
       await Promise.allSettled(obsolete)
       themeForm.invitation_image.value = ''
+      processedImageFile = null
       themeForm.invitation_audio.value = ''
       themeForm.remove_invitation_image.checked = false
       themeForm.remove_invitation_audio.checked = false
+      processingStatus.hidden = true
       if (localPreviewImageUrl) URL.revokeObjectURL(localPreviewImageUrl)
       localPreviewImageUrl = null
       updateMediaStatus()

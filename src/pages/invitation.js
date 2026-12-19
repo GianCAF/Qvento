@@ -74,24 +74,11 @@ export async function invitationPage(token) {
     audio.src = audioUrl
     audio.loop = true
     audio.preload = 'metadata'
-    const audioButton = document.createElement('button')
-    audioButton.type = 'button'
-    audioButton.className = 'invitation-audio-control'
-    audioButton.setAttribute('aria-label', 'Reproducir música de fondo')
-    audioButton.setAttribute('aria-pressed', 'false')
-    const syncAudioButton = () => {
-      const playing = !audio.paused
-      audioButton.textContent = playing ? '❚❚ Música' : '♪ Música'
-      audioButton.setAttribute('aria-label', playing ? 'Pausar música de fondo' : 'Reproducir música de fondo')
-      audioButton.setAttribute('aria-pressed', String(playing))
-    }
-    const play = async () => { try { await audio.play() } catch { /* El navegador requiere interacción. */ } finally { syncAudioButton() } }
-    audioButton.addEventListener('click', async () => { if (audio.paused) await play(); else audio.pause(); syncAudioButton() })
-    audio.addEventListener('play', syncAudioButton)
-    audio.addEventListener('pause', syncAudioButton)
-    main.append(audio, audioButton)
+    const play = async () => { try { await audio.play() } catch { /* El navegador requiere interacción. */ } }
+    main.append(audio)
     window.setTimeout(play, 0)
-    main.addEventListener('pointerdown', (event) => { if (event.target !== audioButton && audio.paused) play() }, { once: true })
+    main.addEventListener('pointerdown', () => { if (audio.paused) play() }, { once: true })
+    main.addEventListener('keydown', () => { if (audio.paused) play() }, { once: true })
   }
 
   const scene = (eyebrow, title) => {
