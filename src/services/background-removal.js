@@ -1,5 +1,5 @@
 export async function removeImageBackground(file, onProgress = () => {}) {
-  const { default: removeBackground } = await import('@imgly/background-removal')
+  const { removeBackground } = await import('@imgly/background-removal')
   const blob = await removeBackground(file, {
     model: 'isnet_quint8',
     output: { format: 'image/webp', quality: 0.92 },
