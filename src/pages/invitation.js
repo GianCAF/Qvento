@@ -8,6 +8,7 @@ import { renderDropCap } from '../utils/editorial-text.js'
 import { renderAnimatedBackground } from '../components/animated-background.js'
 import { invitationMediaUrl } from '../services/invitation-media.js'
 import { renderQuinceaneraAnimation } from '../components/quinceanera-animation.js'
+import { enableInvitationAudio } from '../components/invitation-audio.js'
 
 function createArrowButton(direction) {
   const gradientId = `scene-arrow-gradient-${direction}`
@@ -73,13 +74,9 @@ export async function invitationPage(token) {
   if (audioUrl) {
     const audio = document.createElement('audio')
     audio.src = audioUrl
-    audio.loop = true
-    audio.preload = 'metadata'
-    const play = async () => { try { await audio.play() } catch { /* El navegador requiere interacción. */ } }
     main.append(audio)
-    window.setTimeout(play, 0)
-    main.addEventListener('pointerdown', () => { if (audio.paused) play() }, { once: true })
-    main.addEventListener('keydown', () => { if (audio.paused) play() }, { once: true })
+    const playback = enableInvitationAudio(audio, main)
+    window.setTimeout(playback.play, 0)
   }
 
   const scene = (eyebrow, title) => {
