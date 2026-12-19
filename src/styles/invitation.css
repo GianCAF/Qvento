@@ -33,6 +33,7 @@ html.invitation-page-root.has-animated-background body {
 }
 
 .scene-track { width: 100%; min-height: 100svh; display: flex; align-items: flex-start; transition: transform .7s cubic-bezier(.22,.8,.24,1), height .35s ease; }
+.scene-track[hidden], .scene-navigation[hidden] { display: none !important; }
 .invitation-shell.is-sealed { height: 100svh; overflow: hidden; }
 .invitation-shell.is-sealed .scene-track,
 .invitation-shell.is-sealed .scene-navigation,

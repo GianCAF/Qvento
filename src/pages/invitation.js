@@ -60,6 +60,7 @@ export async function invitationPage(token) {
 
   const track = document.createElement('div')
   track.className = 'scene-track'
+  track.hidden = true
   main.append(track)
 
   const imageUrl = invitationMediaUrl(data.invitation_image_path, 'image')
@@ -82,16 +83,6 @@ export async function invitationPage(token) {
     main.append(audio)
     window.setTimeout(audioPlayback.play, 0)
   }
-
-  renderInvitationOpener(main, {
-    initial: data.celebrant_name,
-    onOpen: () => audioPlayback?.play(),
-    onOpened: () => {
-      main.classList.remove('is-sealed')
-      if (decoration) decoration.hidden = false
-      main.focus({ preventScroll: true })
-    },
-  })
 
   const scene = (eyebrow, title) => {
     const section = document.createElement('section')
@@ -183,6 +174,7 @@ export async function invitationPage(token) {
   const next = createArrowButton('next')
   const navigation = document.createElement('nav')
   navigation.className = 'scene-navigation'
+  navigation.hidden = true
   navigation.setAttribute('aria-label', 'Secciones de la invitación')
   const progress = document.createElement('span')
   progress.className = 'scene-progress'
@@ -240,6 +232,17 @@ export async function invitationPage(token) {
   navigation.append(previous, progress, next)
   main.append(navigation)
   if (decoration) document.body.append(decoration)
-  update()
+  renderInvitationOpener(document.body, {
+    initial: data.celebrant_name,
+    onOpen: () => audioPlayback?.play(),
+    onOpened: () => {
+      track.hidden = false
+      navigation.hidden = false
+      main.classList.remove('is-sealed')
+      if (decoration) decoration.hidden = false
+      update()
+      main.focus({ preventScroll: true })
+    },
+  })
   return main
 }
