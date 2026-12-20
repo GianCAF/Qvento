@@ -3,7 +3,7 @@ import { renderInvitationMessage, invitationVariables } from '../utils/template-
 import { applyTheme } from '../utils/theme-manager.js'
 import { invitationUrl } from '../utils/qr-utils.js'
 import { renderQr } from '../components/qr-generator.js'
-import { DEFAULT_INVITATION_MESSAGE } from '../config.js'
+import { DEFAULT_INVITATION_IMAGE_SECTIONS, DEFAULT_INVITATION_MESSAGE } from '../config.js'
 import { renderDropCap } from '../utils/editorial-text.js'
 import { renderAnimatedBackground } from '../components/animated-background.js'
 import { invitationMediaUrl } from '../services/invitation-media.js'
@@ -64,6 +64,7 @@ export async function invitationPage(token) {
   main.append(track)
 
   const imageUrl = invitationMediaUrl(data.invitation_image_path, 'image')
+  const imageSections = new Set(Array.isArray(data.invitation_image_sections) ? data.invitation_image_sections : DEFAULT_INVITATION_IMAGE_SECTIONS)
   let decoration
   if (imageUrl) {
     decoration = document.createElement('img')
@@ -84,9 +85,10 @@ export async function invitationPage(token) {
     window.setTimeout(audioPlayback.play, 0)
   }
 
-  const scene = (eyebrow, title) => {
+  const scene = (key, eyebrow, title) => {
     const section = document.createElement('section')
     section.className = 'invitation-scene'
+    section.dataset.section = key
     const card = document.createElement('div')
     card.className = 'scene-card'
     const bow = createInvitationBow(document)
@@ -103,13 +105,13 @@ export async function invitationPage(token) {
     return card
   }
 
-  const welcome = scene('Estás invitado', data.event_name)
+  const welcome = scene('welcome', 'Estás invitado', data.event_name)
   const celebrant = document.createElement('p')
   celebrant.className = 'scene-copy'
   celebrant.textContent = `Acompaña a ${data.celebrant_name} en un día inolvidable.`
   welcome.append(celebrant)
 
-  const message = scene('Pase personal de honor', 'Tenemos algo que celebrar')
+  const message = scene('message', 'Pase personal de honor', 'Tenemos algo que celebrar')
   message.classList.add('message-card')
   message.parentElement.classList.add('message-scene')
   const messageHeading = message.querySelector('h1')
@@ -136,7 +138,7 @@ export async function invitationPage(token) {
   message.append(copy)
 
   const eventDate = new Date(data.event_date)
-  const details = scene('Agenda la fecha', new Intl.DateTimeFormat('es-MX', { dateStyle: 'full' }).format(eventDate))
+  const details = scene('details', 'Agenda la fecha', new Intl.DateTimeFormat('es-MX', { dateStyle: 'full' }).format(eventDate))
   const detailCopy = document.createElement('p')
   detailCopy.className = 'scene-copy'
   detailCopy.textContent = `${new Intl.DateTimeFormat('es-MX', { timeStyle: 'short' }).format(eventDate)} · ${data.event_address}`
@@ -147,7 +149,7 @@ export async function invitationPage(token) {
     description.textContent = data.event_description
     details.append(description)
   }
-  if (data.dress_code) {
+  if (data.dress_code && data.show_dress_code !== false) {
     const dressCode = document.createElement('p')
     dressCode.className = 'dress-code'
     const label = document.createElement('strong')
@@ -156,7 +158,7 @@ export async function invitationPage(token) {
     details.append(dressCode)
   }
 
-  const pass = scene('Entrada digital', data.guest_name)
+  const pass = scene('pass', 'Entrada digital', data.guest_name)
   pass.parentElement.classList.add('qr-scene')
   const partySize = Number.isInteger(Number(data.party_size)) ? Number(data.party_size) : 1
   const capacity = document.createElement('p')
@@ -187,7 +189,7 @@ export async function invitationPage(token) {
     track.style.transform = `translateX(-${current * 100}%)`
     previous.hidden = current === 0
     next.hidden = current === scenes.length - 1
-    if (decoration) decoration.hidden = main.classList.contains('is-sealed') || current === scenes.length - 1
+    if (decoration) decoration.hidden = main.classList.contains('is-sealed') || !imageSections.has(scenes[current].dataset.section)
     progress.textContent = `${current + 1} / ${scenes.length}`
     window.requestAnimationFrame(() => {
       track.style.height = `${scenes[current].scrollHeight}px`

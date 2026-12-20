@@ -1,6 +1,6 @@
 import { getEvent, updateEvent } from '../services/events.js'
 import { createGuest, createGuests, issueInvitation, listGuests, updateGuest } from '../services/guests.js'
-import { ANIMATED_BACKGROUND_PRESETS, BACKGROUND_PRESETS, DEFAULT_INVITATION_MESSAGE, THEME_FIELDS } from '../config.js'
+import { ANIMATED_BACKGROUND_PRESETS, BACKGROUND_PRESETS, DEFAULT_INVITATION_IMAGE_SECTIONS, DEFAULT_INVITATION_MESSAGE, INVITATION_SECTION_IDS, THEME_FIELDS } from '../config.js'
 import { renderInvitationMessage, invitationVariables } from '../utils/template-engine.js'
 import { applyTheme, buildBackgroundDesign, sanitizeTheme } from '../utils/theme-manager.js'
 import { invitationUrl } from '../utils/qr-utils.js'
@@ -291,6 +291,23 @@ export async function eventDetailPage(id) {
   designCard.innerHTML = `<h2 class="text-2xl font-bold">Personalizar invitación</h2><p class="text-sm text-slate-500">Los cambios se muestran antes de guardarlos.</p><form class="mt-6 grid gap-5" data-theme-form><label class="field">Código de vestimenta<input name="dress_code" maxlength="120" placeholder="Ej. Formal, coctel o tonos claros"></label><label class="field">Mensaje<textarea name="invitation_message" rows="5" maxlength="1500"></textarea></label><button type="button" class="justify-self-start text-sm font-bold text-violet" data-restore>Restaurar mensaje predeterminado</button><fieldset class="media-fields"><legend>Imagen decorativa</legend><label class="field">Archivo (JPG, PNG, WebP o GIF; máximo 5 MB)<input name="invitation_image" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></label><p class="media-current" data-current-image></p><p class="media-processing" data-image-processing role="status" hidden></p><label class="field">Posición<select name="invitation_image_position"><option value="top-left">Arriba a la izquierda</option><option value="top-right">Arriba a la derecha</option><option value="center">Al centro</option><option value="bottom-left">Abajo a la izquierda</option><option value="bottom-right">Abajo a la derecha</option></select></label><label class="media-remove"><input name="remove_invitation_image" type="checkbox"> Quitar la imagen actual</label><p class="text-xs text-slate-500">El fondo se elimina localmente con IA antes de subir la imagen. La primera vez se descargará el modelo.</p></fieldset><fieldset class="media-fields" data-character-controls><legend>Animaciones en invitación</legend><label class="field">Animación<select name="character_animation"><option value="none">Sin animación</option><option value="quinceanera">Quinceañera bailando</option></select></label><div class="character-color-grid" data-character-colors></div><p class="text-xs text-slate-500">La figura baila detrás del contenido para mantener el texto legible.</p></fieldset><fieldset class="media-fields"><legend>Canción de fondo</legend><label class="field">Archivo (MP3, M4A, OGG o WAV; máximo 15 MB)<input name="invitation_audio" type="file" accept="audio/mpeg,audio/mp4,audio/ogg,audio/wav"></label><p class="media-current" data-current-audio></p><label class="media-remove"><input name="remove_invitation_audio" type="checkbox"> Quitar la canción actual</label><p class="text-xs text-slate-500">La canción se reproduce en bucle. Algunos navegadores la iniciarán con la primera interacción del invitado.</p></fieldset><div class="grid grid-cols-2 gap-3" data-colors></div><button class="button-primary" type="submit">Guardar invitación</button></form>`
   const themeForm = designCard.querySelector('form'); themeForm.invitation_message.value = event.invitation_message || DEFAULT_INVITATION_MESSAGE; themeForm.dress_code.value = event.dress_code || ''
   themeForm.invitation_image_position.value = event.invitation_image_position || 'bottom-right'
+  const visibilityFields = document.createElement('fieldset'); visibilityFields.className = 'media-fields'
+  const visibilityLegend = document.createElement('legend'); visibilityLegend.textContent = 'Visibilidad en invitación'
+  const imageSectionsLabel = document.createElement('p'); imageSectionsLabel.className = 'text-xs font-bold text-slate-600'; imageSectionsLabel.textContent = 'Mostrar imagen decorativa en:'
+  const imageSectionGrid = document.createElement('div'); imageSectionGrid.className = 'invitation-section-options'
+  const sectionLabels = { welcome: 'Sección 1 · Portada', message: 'Sección 2 · Mensaje', details: 'Sección 3 · Detalles', pass: 'Sección 4 · Código QR' }
+  const savedImageSections = Array.isArray(event.invitation_image_sections) ? event.invitation_image_sections : DEFAULT_INVITATION_IMAGE_SECTIONS
+  const imageSectionInputs = INVITATION_SECTION_IDS.map((sectionId) => {
+    const label = document.createElement('label'); label.className = 'media-toggle'
+    const input = document.createElement('input'); input.type = 'checkbox'; input.name = 'invitation_image_sections'; input.value = sectionId; input.checked = savedImageSections.includes(sectionId)
+    label.append(input, sectionLabels[sectionId]); imageSectionGrid.append(label)
+    return input
+  })
+  const showDressCode = document.createElement('input'); showDressCode.type = 'checkbox'; showDressCode.name = 'show_dress_code'; showDressCode.checked = event.show_dress_code !== false
+  const dressCodeToggle = document.createElement('label'); dressCodeToggle.className = 'media-toggle visibility-dress-code'; dressCodeToggle.append(showDressCode, 'Mostrar código de vestimenta')
+  visibilityFields.append(visibilityLegend, imageSectionsLabel, imageSectionGrid, dressCodeToggle)
+  designCard.querySelector('fieldset.media-fields').after(visibilityFields)
+  const selectedImageSections = () => imageSectionInputs.filter((input) => input.checked).map((input) => input.value)
   const currentImage = themeForm.querySelector('[data-current-image]')
   const currentAudio = themeForm.querySelector('[data-current-audio]')
   const updateMediaStatus = () => {
@@ -351,7 +368,7 @@ export async function eventDetailPage(id) {
     const selectedImage = processedImageFile
     const imageUrl = selectedImage ? localPreviewImageUrl : invitationMediaUrl(event.invitation_image_path, 'image')
     previewDecoration.src = imageUrl || ''
-    previewDecoration.hidden = !imageUrl || themeForm.remove_invitation_image.checked
+    previewDecoration.hidden = !imageUrl || themeForm.remove_invitation_image.checked || !selectedImageSections().includes('message')
     previewDecoration.dataset.position = themeForm.invitation_image_position.value
   }
   themeForm.invitation_image.addEventListener('change', async () => {
@@ -409,25 +426,32 @@ export async function eventDetailPage(id) {
       if (themeForm.invitation_image.files[0] && !imageFile) throw new Error('La imagen todavía no está lista para guardarse.')
       const invitation_message = optionalText(data.invitation_message, 1500)
       const dress_code = optionalText(data.dress_code, 120)
+      const invitation_image_sections = selectedImageSections()
       let imagePath = data.remove_invitation_image ? null : event.invitation_image_path
       let audioPath = data.remove_invitation_audio ? null : event.invitation_audio_path
       if (imageFile) { imagePath = await uploadInvitationMedia(id, imageFile, 'image'); uploaded.push([imagePath, 'image']) }
       if (audioFile) { audioPath = await uploadInvitationMedia(id, audioFile, 'audio'); uploaded.push([audioPath, 'audio']) }
       delete data.invitation_message
       delete data.dress_code
+      delete data.invitation_image_sections
+      delete data.show_dress_code
       const previousImagePath = event.invitation_image_path
       const previousAudioPath = event.invitation_audio_path
       await updateEvent(id, {
         invitation_message,
         dress_code,
+        show_dress_code: showDressCode.checked,
         invitation_theme: sanitizeTheme(data),
         invitation_image_path: imagePath,
         invitation_audio_path: audioPath,
         invitation_image_position: data.invitation_image_position,
+        invitation_image_sections,
       })
       event.invitation_image_path = imagePath
       event.invitation_audio_path = audioPath
       event.invitation_image_position = data.invitation_image_position
+      event.invitation_image_sections = invitation_image_sections
+      event.show_dress_code = showDressCode.checked
       const obsolete = []
       if (previousImagePath && previousImagePath !== imagePath) obsolete.push(removeInvitationMedia(previousImagePath, 'image'))
       if (previousAudioPath && previousAudioPath !== audioPath) obsolete.push(removeInvitationMedia(previousAudioPath, 'audio'))

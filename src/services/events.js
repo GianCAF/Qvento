@@ -1,6 +1,6 @@
 import { requireSupabase, unwrap } from './supabase.js'
 
-const EVENT_FIELDS = 'id, admin_id, celebrant_name, event_name, event_date, event_address, event_description, dress_code, invitation_message, invitation_theme, invitation_audio_path, invitation_image_path, invitation_image_position, status, created_at, updated_at'
+const EVENT_FIELDS = 'id, admin_id, celebrant_name, event_name, event_date, event_address, event_description, dress_code, show_dress_code, invitation_message, invitation_theme, invitation_audio_path, invitation_image_path, invitation_image_position, invitation_image_sections, status, created_at, updated_at'
 
 export async function listEvents() {
   return unwrap(await requireSupabase().from('events').select(EVENT_FIELDS).order('event_date', { ascending: true }))

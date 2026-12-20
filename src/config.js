@@ -1,4 +1,6 @@
 export const DEFAULT_INVITATION_MESSAGE = '¡Hola! Soy {celebrant_name} y me gustaría invitarte a mi fiesta de {event_name}, el día {event_date} en {event_address}. ¡Ahí te espero!'
+export const INVITATION_SECTION_IDS = Object.freeze(['welcome', 'message', 'details', 'pass'])
+export const DEFAULT_INVITATION_IMAGE_SECTIONS = Object.freeze(['welcome', 'message', 'details'])
 
 export const DEFAULT_THEME = Object.freeze({
   primary_color: '#D946EF', secondary_color: '#F9A8D4', background_color: '#FFF1F2',
