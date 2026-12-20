@@ -1,7 +1,7 @@
 import { homePage } from './pages/home.js'
 import { loginPage } from './pages/login.js'
 import { dashboardPage } from './pages/dashboard.js'
-import { eventsPage, newEventPage } from './pages/events.js'
+import { editEventPage, eventsPage, newEventPage } from './pages/events.js'
 import { adminsPage } from './pages/superadmin.js'
 import { receptionistsPage } from './pages/receptionists.js'
 import { statisticsPage } from './pages/statistics.js'
@@ -26,6 +26,7 @@ const routes = [
   { pattern: /^\/admin\/?$/, page: dashboardPage, roles: ['admin', 'superadmin'] },
   { pattern: /^\/admin\/eventos\/?$/, page: eventsPage, roles: ['admin', 'superadmin'] },
   { pattern: /^\/admin\/eventos\/nuevo\/?$/, page: newEventPage, roles: ['admin', 'superadmin'] },
+  { pattern: /^\/admin\/eventos\/([0-9a-f-]{36})\/editar\/?$/i, page: (_, match) => editEventPage(match[1]), roles: ['admin', 'superadmin'] },
   { pattern: /^\/admin\/eventos\/([0-9a-f-]{36})\/?$/i, page: async (_, match) => (await import('./pages/event-detail.js')).eventDetailPage(match[1]), roles: ['admin', 'superadmin'] },
   { pattern: /^\/admin\/recepcionistas\/?$/, page: receptionistsPage, roles: ['admin', 'superadmin'] },
   { pattern: /^\/admin\/estadisticas\/?$/, page: statisticsPage, roles: ['admin', 'superadmin'] },
