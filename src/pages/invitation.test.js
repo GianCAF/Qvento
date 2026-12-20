@@ -5,6 +5,7 @@ vi.mock('../services/guests.js', () => ({
   getPublicInvitation: vi.fn().mockResolvedValue({
     guest_name: 'Invitada', party_size: 1, event_name: 'Mis quince años', celebrant_name: 'María',
     event_date: '2027-03-20T20:00:00.000Z', event_address: 'Salón de fiestas', event_description: null,
+    has_mass: true, mass_location: 'Parroquia de San José', mass_time: '18:00:00',
     dress_code: 'Formal', show_dress_code: false, invitation_message: 'Te espero', invitation_theme: {}, invitation_audio_path: null,
     invitation_image_path: 'evento/decorativa.webp', invitation_image_position: 'bottom-right',
     invitation_image_sections: ['welcome', 'message', 'details'], access_status: 'available',
@@ -33,6 +34,9 @@ describe('invitationPage', () => {
     expect(main.querySelectorAll('.scene-card')).toHaveLength(4)
     expect(main.querySelectorAll('.scene-card > .scene-card-bow')).toHaveLength(4)
     expect(main.querySelector('.dress-code')).toBeNull()
+    const mass = main.querySelector('[data-section="details"] .scene-mass')
+    expect(mass.textContent).toContain('Parroquia de San José')
+    expect(mass.nextElementSibling.classList.contains('scene-copy')).toBe(true)
     expect(main.querySelector('.invitation-decoration')).toBeNull()
     expect(dom.window.document.querySelector('body > .invitation-decoration')).not.toBeNull()
     dom.window.setTimeout = (callback) => { callback(); return 1 }

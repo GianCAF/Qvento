@@ -39,6 +39,7 @@ function eventFormPage(currentEvent = null) {
     <label class="field">Nombre del evento<input name="event_name" required maxlength="160"></label>
     <label class="field">Fecha y hora<input name="event_date" type="datetime-local" required></label>
     <label class="field">Dirección<input name="event_address" required maxlength="300"></label>
+    <fieldset class="event-option lg:col-span-2" data-mass-fields><label class="media-toggle"><input name="has_mass" type="checkbox"> Agregar información de misa</label><div class="grid gap-5 sm:grid-cols-2" data-mass-details hidden><label class="field">Lugar de la misa<input name="mass_location" maxlength="300" placeholder="Ej. Parroquia de San José"></label><label class="field">Hora de la misa<input name="mass_time" type="time"></label></div></fieldset>
     <label class="field lg:col-span-2">Código de vestimenta<input name="dress_code" maxlength="120" placeholder="Ej. Formal, coctel o tonos claros"></label>
     <label class="field lg:col-span-2">Descripción<textarea name="event_description" rows="3" maxlength="1000"></textarea></label>
     <label class="field lg:col-span-2">Mensaje de invitación<textarea name="invitation_message" rows="5" maxlength="1500"></textarea></label>
@@ -51,19 +52,33 @@ function eventFormPage(currentEvent = null) {
   field('event_name').value = currentEvent?.event_name || ''
   field('event_date').value = currentEvent ? localDateTimeValue(currentEvent.event_date) : ''
   field('event_address').value = currentEvent?.event_address || ''
+  field('has_mass').checked = currentEvent?.has_mass === true
+  field('mass_location').value = currentEvent?.mass_location || ''
+  field('mass_time').value = String(currentEvent?.mass_time || '').slice(0, 5)
   field('dress_code').value = currentEvent?.dress_code || ''
   field('event_description').value = currentEvent?.event_description || ''
   field('invitation_message').value = currentEvent?.invitation_message || DEFAULT_INVITATION_MESSAGE
+  const syncMassFields = () => {
+    const enabled = field('has_mass').checked
+    form.querySelector('[data-mass-details]').hidden = !enabled
+    ;['mass_location', 'mass_time'].forEach((name) => { field(name).disabled = !enabled; field(name).required = enabled })
+  }
+  field('has_mass').addEventListener('change', syncMassFields)
+  syncMassFields()
   form.addEventListener('submit', async (event) => {
     event.preventDefault(); const button = form.querySelector('[type="submit"]'); button.disabled = true
     try {
       const data = Object.fromEntries(new FormData(form))
       const eventDate = new Date(data.event_date)
       if (Number.isNaN(eventDate.getTime())) throw new Error('La fecha y hora es obligatoria.')
+      const hasMass = field('has_mass').checked
+      const massTime = hasMass ? requiredText(data.mass_time, 'La hora de la misa', 8) : null
+      if (massTime && !/^([01]\d|2[0-3]):[0-5]\d$/.test(massTime)) throw new Error('La hora de la misa no es válida.')
       const payload = {
         celebrant_name: requiredText(data.celebrant_name, 'El festejado', 120), event_name: requiredText(data.event_name, 'El evento', 160),
         event_date: eventDate.toISOString(), event_address: requiredText(data.event_address, 'La dirección', 300),
         event_description: optionalText(data.event_description), dress_code: optionalText(data.dress_code, 120),
+        has_mass: hasMass, mass_location: hasMass ? requiredText(data.mass_location, 'El lugar de la misa', 300) : null, mass_time: massTime,
         invitation_message: optionalText(data.invitation_message, 1500) ?? DEFAULT_INVITATION_MESSAGE,
       }
       if (editing) {

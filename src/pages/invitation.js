@@ -37,6 +37,13 @@ function getInitials(name) {
   return `${words[0]?.[0] ?? ''}${words.at(-1)?.[0] ?? ''}`.toUpperCase()
 }
 
+function formatClockTime(value) {
+  const match = String(value ?? '').match(/^(\d{2}):(\d{2})/)
+  if (!match) return String(value ?? '')
+  const date = new Date(2000, 0, 1, Number(match[1]), Number(match[2]))
+  return new Intl.DateTimeFormat('es-MX', { timeStyle: 'short' }).format(date)
+}
+
 function applyEditorialTitle(heading) {
   heading.classList.add('editorial-title')
   const firstLine = document.createElement('span')
@@ -139,6 +146,12 @@ export async function invitationPage(token) {
 
   const eventDate = new Date(data.event_date)
   const details = scene('details', 'Agenda la fecha', new Intl.DateTimeFormat('es-MX', { dateStyle: 'full' }).format(eventDate))
+  if (data.has_mass && data.mass_location && data.mass_time) {
+    const mass = document.createElement('div'); mass.className = 'scene-mass'
+    const massLabel = document.createElement('strong'); massLabel.textContent = 'Misa'
+    const massDetails = document.createElement('span'); massDetails.textContent = `${formatClockTime(data.mass_time)} · ${data.mass_location}`
+    mass.append(massLabel, massDetails); details.append(mass)
+  }
   const detailCopy = document.createElement('p')
   detailCopy.className = 'scene-copy'
   detailCopy.textContent = `${new Intl.DateTimeFormat('es-MX', { timeStyle: 'short' }).format(eventDate)} · ${data.event_address}`

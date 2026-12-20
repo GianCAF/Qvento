@@ -8,6 +8,9 @@ const event = {
   event_date: '2027-03-20T20:00:00.000Z',
   event_address: 'Salón de fiestas',
   event_description: 'Una noche especial',
+  has_mass: true,
+  mass_location: 'Parroquia de San José',
+  mass_time: '18:00:00',
   dress_code: 'Formal',
   invitation_message: 'Te esperamos',
 }
@@ -49,6 +52,9 @@ describe('eventos', () => {
     const form = page.querySelector('form')
     expect(form.elements.namedItem('celebrant_name').value).toBe('María')
     expect(form.elements.namedItem('event_name').value).toBe('Mis quince años')
+    expect(form.elements.namedItem('has_mass').checked).toBe(true)
+    expect(form.elements.namedItem('mass_location').value).toBe('Parroquia de San José')
+    expect(form.elements.namedItem('mass_time').value).toBe('18:00')
     form.elements.namedItem('celebrant_name').value = 'Mariana'
     form.elements.namedItem('event_name').value = 'XV de Mariana'
     form.dispatchEvent(new window.Event('submit', { bubbles: true, cancelable: true }))
@@ -56,6 +62,9 @@ describe('eventos', () => {
     expect(services.updateEvent).toHaveBeenCalledWith(event.id, expect.objectContaining({
       celebrant_name: 'Mariana',
       event_name: 'XV de Mariana',
+      has_mass: true,
+      mass_location: 'Parroquia de San José',
+      mass_time: '18:00',
     }))
     expect(navigation.navigate).toHaveBeenCalledWith(`/admin/eventos/${event.id}`)
   })
