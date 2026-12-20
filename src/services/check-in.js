@@ -5,8 +5,8 @@ export async function prevalidate(eventId, token) {
   return rows[0]
 }
 
-export async function confirmCheckIn(eventId, token) {
-  const rows = unwrap(await requireSupabase().rpc('confirm_guest_check_in', { p_event_id: eventId, p_token: token }))
+export async function confirmCheckIn(eventId, token, attendeeCount) {
+  const rows = unwrap(await requireSupabase().rpc('confirm_guest_party_check_in', { p_event_id: eventId, p_token: token, p_attendee_count: attendeeCount }))
   return rows[0]
 }
 

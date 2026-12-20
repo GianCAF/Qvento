@@ -24,7 +24,7 @@ export async function superadminSummary() {
 }
 
 export async function latestCheckIns(eventId) {
-  let query = requireSupabase().from('check_in_logs').select('id, created_at, result, guests(full_name), profiles(full_name)').eq('result', 'authorized').order('created_at', { ascending: false }).limit(20)
+  let query = requireSupabase().from('check_in_logs').select('id, created_at, result, attendee_count, guests(full_name), profiles(full_name)').eq('result', 'authorized').order('created_at', { ascending: false }).limit(20)
   if (eventId) query = query.eq('event_id', eventId)
   return unwrap(await query)
 }

@@ -69,6 +69,13 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 .media-toggle input { flex: 0 0 auto; width: 1rem; height: 1rem; accent-color: #7c3aed; }
 .visibility-dress-code { border-top: 1px solid #e2e8f0; padding-top: .9rem; color: #334155; }
 .event-option { display: grid; gap: 1rem; min-width: 0; border: 1px solid #e2e8f0; border-radius: 1rem; padding: 1rem; }
+.reception-capacity { width: fit-content; margin-top: 1rem; border-radius: 999px; padding: .55rem .85rem; background: #ede9fe; color: #6d28d9; font-size: .82rem; font-weight: 800; }
+.attendance-control { display: grid; justify-items: start; gap: .65rem; border: 1px solid #e2e8f0; border-radius: 1rem; padding: 1rem; }
+.attendance-control > p { color: #334155; font-size: .82rem; font-weight: 800; }
+.attendance-stepper { display: grid; grid-template-columns: 2.75rem 4rem 2.75rem; align-items: center; overflow: hidden; border: 1px solid #cbd5e1; border-radius: 999px; background: white; }
+.attendance-stepper button { height: 2.75rem; border: 0; background: #f3e8ff; color: #6d28d9; font-size: 1.35rem; font-weight: 800; cursor: pointer; }
+.attendance-stepper button:disabled { color: #94a3b8; background: #f8fafc; }
+.attendance-stepper output { color: #0f172a; font-size: 1.1rem; font-weight: 800; text-align: center; }
 @media (max-width: 560px) { .invitation-section-options { grid-template-columns: 1fr; } }
 .character-color-grid { display: grid; gap: .7rem; }
 .character-color-grid[hidden] { display: none; }

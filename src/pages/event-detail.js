@@ -36,9 +36,9 @@ function guestRow(guest, refresh) {
   const info = document.createElement('div')
   const name = document.createElement('p'); name.className = 'font-bold'; name.textContent = guest.full_name
   const contact = document.createElement('p'); contact.className = 'text-sm text-slate-500'; contact.textContent = guest.email || guest.phone || 'Sin contacto'
-  const capacity = document.createElement('p'); capacity.className = 'text-sm text-slate-500'; capacity.textContent = `Pase para ${guest.party_size} ${guest.party_size === 1 ? 'persona' : 'personas'}`
+  const capacity = document.createElement('p'); capacity.className = 'text-sm text-slate-500'; capacity.textContent = guest.checked_in_count ? `${guest.checked_in_count} de ${guest.party_size} personas ingresaron` : `Pase para ${guest.party_size} ${guest.party_size === 1 ? 'persona' : 'personas'}`
   info.append(name, contact, capacity)
-  const state = document.createElement('span'); state.className = `status status-${guest.is_revoked ? 'revoked' : guest.archived ? 'used' : 'available'}`; state.textContent = guest.is_revoked ? 'Revocado' : guest.archived ? 'Utilizado' : 'Disponible'
+  const state = document.createElement('span'); state.className = `status status-${guest.is_revoked ? 'revoked' : guest.archived ? 'used' : 'available'}`; state.textContent = guest.is_revoked ? 'Revocado' : guest.archived ? 'Utilizado' : guest.checked_in_count ? 'Ingreso parcial' : 'Disponible'
   const actions = document.createElement('div'); actions.className = 'flex flex-wrap items-center gap-2'
   const edit = Object.assign(document.createElement('button'), { className: 'button-small', textContent: 'Editar' })
   const generate = Object.assign(document.createElement('button'), { className: 'button-small', textContent: guest.is_revoked ? 'Regenerar' : 'Generar enlace' })
