@@ -106,52 +106,54 @@ html.invitation-page-root.has-animated-background body {
 .qv-effect-layer { position: absolute; z-index: 0; inset: 0; overflow: hidden; pointer-events: none; }
 .qv-character-layer { position: absolute; z-index: 1; inset: 0; overflow: hidden; pointer-events: none; }
 .qv-quinceanera { position: absolute; left: 4vw; bottom: clamp(.5rem, 2vh, 1.5rem); width: clamp(10rem, 20vw, 16rem); height: auto; opacity: .84; transform-origin: 50% 100%; animation: qv-dance-across 18s ease-in-out infinite; filter: drop-shadow(0 .8rem 1rem rgb(15 23 42 / .15)); }
-.qv-dancer-shadow { fill: color-mix(in srgb, var(--qv-hair-color), transparent 82%); animation: qv-shadow-pulse 1.8s ease-in-out infinite; transform-origin: center; }
+.t-dress-0{fill:var(--qv-dress-color)}
+.t-dress-d15{fill:color-mix(in srgb,var(--qv-dress-color),#7f1d1d 15%)}
+.t-dress-d21{fill:color-mix(in srgb,var(--qv-dress-color),#7f1d1d 21%)}
+.t-dress-d6{fill:color-mix(in srgb,var(--qv-dress-color),#7f1d1d 6%)}
+.t-dress-l12{fill:color-mix(in srgb,var(--qv-dress-color),white 12%)}
+.t-dress-l6{fill:color-mix(in srgb,var(--qv-dress-color),white 6%)}
+.t-gold-0{fill:color-mix(in srgb,var(--qv-crown-color),white 30%)}
+.t-skin-0{fill:var(--qv-skin-color)}
+.t-skin-d9{fill:color-mix(in srgb,var(--qv-skin-color),#78350f 9%)}
+.sh-dress-dark{fill:color-mix(in srgb,var(--qv-dress-color),#7f1d1d 24%);opacity:.34}
+.sh-dress-light{fill:#fff;opacity:.3}
+.sh-skin-dark{fill:color-mix(in srgb,var(--qv-skin-color),#78350f 30%);opacity:.38}
+.sh-skin-light{fill:#fff;opacity:.2}
+.qv-line-skin{fill:color-mix(in srgb,var(--qv-skin-color) 26%,#6b3a2e)}
+.qv-line-dress{fill:color-mix(in srgb,var(--qv-dress-color),#7f1d1d 48%)}
+.qv-hair{fill:var(--qv-hair-color);stroke:color-mix(in srgb,var(--qv-hair-color),#000 28%);stroke-width:.5;stroke-linejoin:round}
+.qv-hair-light{fill:color-mix(in srgb,var(--qv-hair-color),white 24%);opacity:.85}
+.qv-hair-dark{fill:color-mix(in srgb,var(--qv-hair-color),#000 20%)}
+.qv-cheek{fill:color-mix(in srgb,var(--qv-dress-color),#e0707a 38%);opacity:.5}
+.qv-necklace-fill{fill:color-mix(in srgb,var(--qv-crown-color),#a16207 12%)}
+.qv-stem{fill:none;stroke:#7fa889;stroke-width:2.2;stroke-linecap:round}
+.qv-leaf{fill:#8fb597;stroke:#6f9a78;stroke-width:.5}
+.qv-leaf-soft{fill:#a9c8b0;stroke:none;opacity:.8}
+.qv-ribbon{fill:#f7f0e6;stroke:#cdbba5;stroke-width:.5}
+.qv-fl-cream{fill:#fff4e6;stroke:#e1bfae;stroke-width:.5}
+.qv-fl-in{stroke:none}
+.qv-fl-ctr{fill:#e8a95a}
+.qv-fl-pink{fill:color-mix(in srgb,var(--qv-dress-color),#e58fa0 42%);stroke:color-mix(in srgb,var(--qv-dress-color),#7f1d1d 35%);stroke-width:.5}
+.qv-fl-pink2{fill:color-mix(in srgb,var(--qv-dress-color),#e58fa0 30%);stroke:color-mix(in srgb,var(--qv-dress-color),#7f1d1d 35%);stroke-width:.5}
+.qv-rose-line{fill:none;stroke:color-mix(in srgb,var(--qv-dress-color),#7f1d1d 38%);stroke-width:.6;stroke-linecap:round}
+.qv-petal{fill:color-mix(in srgb,var(--qv-dress-color),white 15%);opacity:.8}
+.qv-petal2{fill:color-mix(in srgb,var(--qv-dress-color),#e58fa0 25%);opacity:.8}
+.qv-dash{fill:none;stroke:color-mix(in srgb,var(--qv-crown-color),white 25%);stroke-width:1;stroke-dasharray:3 3.5;stroke-linecap:round;opacity:.8}
+.qv-dot{fill:color-mix(in srgb,var(--qv-crown-color),white 25%)}
+.qv-burst{fill:none;stroke:color-mix(in srgb,var(--qv-crown-color),white 15%);stroke-width:.9;stroke-linecap:round}
+.qv-quinceanera path{fill-rule:evenodd}
+.qv-trim{fill:#fff;opacity:.5}
+.qv-tiara{stroke:color-mix(in srgb,var(--qv-crown-color),#78350f 35%);stroke-width:.35;stroke-linejoin:round}
+.qv-dancer-sparkles{fill:color-mix(in srgb,var(--qv-crown-color),white 25%)}
+.qv-dancer-shadow { fill: color-mix(in srgb, var(--qv-dress-color), #78350f 12%); opacity: .3; animation: qv-shadow-pulse 1.8s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
 .qv-dancer-body { animation: qv-dancer-bounce 1.8s ease-in-out infinite; transform-origin: 50% 100%; }
-.qv-dancer-head { animation: qv-head-nod 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 85%; }
-.qv-skin { fill: var(--qv-skin-color); }
-.qv-face, .qv-ear, .qv-neck { stroke: color-mix(in srgb, var(--qv-skin-color), #78350f 26%); stroke-width: 2.5; }
-.qv-dress-stop-light { stop-color: color-mix(in srgb, var(--qv-dress-color), white 34%); }
-.qv-dress-stop { stop-color: var(--qv-dress-color); }
-.qv-dress-stop-shadow { stop-color: color-mix(in srgb, var(--qv-dress-color), #7f1d1d 22%); }
-.qv-hair-stop-light { stop-color: color-mix(in srgb, var(--qv-hair-color), white 14%); }
-.qv-hair-stop { stop-color: var(--qv-hair-color); }
-.qv-hair, .qv-hair-back { fill: url(#qv-hair-gradient); }
-.qv-hair { stroke: color-mix(in srgb, var(--qv-hair-color), #000 18%); stroke-width: 2; }
-.qv-hair-highlight { fill: none; stroke: color-mix(in srgb, var(--qv-hair-color), white 28%); stroke-width: 3; stroke-linecap: round; opacity: .42; }
-.qv-side-curl { animation: qv-curl-sway 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 0; }
-.qv-side-curl:nth-of-type(3) { animation-delay: -.8s; }
-.qv-face-details { fill: none; stroke: color-mix(in srgb, var(--qv-hair-color), #000 12%); stroke-width: 3; stroke-linecap: round; }
-.qv-cheek { fill: color-mix(in srgb, var(--qv-dress-color), transparent 52%); stroke: none; }
-.qv-nose { stroke-width: 2; opacity: .55; }
-.qv-smile { stroke: color-mix(in srgb, var(--qv-dress-color), #7f1d1d 48%); }
-.qv-crown { fill: none; stroke: var(--qv-crown-color); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 2px 1px color-mix(in srgb, var(--qv-crown-color), #78350f 35%)); }
-.qv-crown-band { fill: color-mix(in srgb, var(--qv-crown-color), white 20%); stroke-width: 2.5; }
-.qv-crown-arches { stroke-width: 5; }
-.qv-crown-loop { stroke-width: 3.2; }
-.qv-crown-center { fill: color-mix(in srgb, var(--qv-crown-color), white 38%); stroke-width: 3; }
-.qv-crown-jewel { fill: color-mix(in srgb, var(--qv-crown-color), white 58%); stroke-width: 2; }
-.qv-arm-motion { transform-box: view-box; }
-.qv-arm { fill: none; stroke: var(--qv-skin-color); stroke-width: 18; stroke-linecap: round; filter: drop-shadow(0 1px color-mix(in srgb, var(--qv-skin-color), #78350f 28%)); }
-.qv-foreground-arm { stroke-width: 19; }
-.qv-hand { stroke: color-mix(in srgb, var(--qv-skin-color), #78350f 24%); stroke-width: 2; }
-.qv-arm-left, .qv-bouquet { animation: qv-arm-left 2.2s ease-in-out infinite; transform-box: view-box; transform-origin: 116px 198px; }
-.qv-arm-right { animation: qv-arm-right 2.2s ease-in-out infinite; transform-origin: 183px 198px; }
-.qv-dress-bodice, .qv-dress-main { fill: url(#qv-dress-gradient); stroke: color-mix(in srgb, var(--qv-dress-color), #7f1d1d 28%); stroke-width: 3; stroke-linejoin: round; }
-.qv-bodice-panel { fill: none; stroke: color-mix(in srgb, var(--qv-dress-color), white 55%); stroke-width: 2.5; opacity: .8; }
-.qv-waist-band { fill: color-mix(in srgb, var(--qv-dress-color), white 27%); stroke: color-mix(in srgb, var(--qv-dress-color), #7f1d1d 24%); stroke-width: 2; }
-.qv-necklace { fill: none; stroke: var(--qv-crown-color); stroke-width: 2.5; }
-.qv-necklace-jewel { fill: color-mix(in srgb, var(--qv-crown-color), white 30%); stroke: var(--qv-crown-color); stroke-width: 1.5; }
-.qv-dress-skirt { animation: qv-dress-sway 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 0; }
-.qv-dress-layer { fill: color-mix(in srgb, var(--qv-dress-color), white 18%); stroke: color-mix(in srgb, var(--qv-dress-color), #7f1d1d 20%); stroke-width: 2.5; }
-.qv-dress-layer-middle { fill: color-mix(in srgb, var(--qv-dress-color), white 27%); }
-.qv-dress-layer-bottom { fill: color-mix(in srgb, var(--qv-dress-color), white 12%); }
-.qv-dress-highlight { fill: none; stroke: color-mix(in srgb, var(--qv-dress-color), white 54%); stroke-width: 3; stroke-linecap: round; opacity: .7; }
-.qv-dress-glitter, .qv-dancer-sparkles { fill: color-mix(in srgb, var(--qv-crown-color), white 45%); animation: qv-glitter 2s ease-in-out infinite; transform-origin: center; }
-.qv-bouquet-stems { fill: none; stroke: #4f7d57; stroke-width: 5; stroke-linecap: round; }
-.qv-bouquet-leaf { fill: #7fa889; stroke: #4f7d57; stroke-width: 2; }
-.qv-bouquet-flowers { fill: color-mix(in srgb, var(--qv-dress-color), white 32%); stroke: color-mix(in srgb, var(--qv-dress-color), #7f1d1d 22%); stroke-width: 2; }
-.qv-flower-centers { fill: color-mix(in srgb, var(--qv-crown-color), white 25%); }
+.qv-dancer-head { animation: qv-head-nod 2.4s ease-in-out infinite; transform-box: view-box; transform-origin: 150px 118px; }
+.qv-hair-back { animation: qv-hair-sway 2.4s ease-in-out infinite; transform-box: view-box; transform-origin: 150px 112px; }
+.qv-arm-left { animation: qv-arm-left 2.2s ease-in-out infinite; transform-box: view-box; transform-origin: 112px 145px; }
+.qv-arm-right { animation: qv-arm-right 2.2s ease-in-out infinite; transform-box: view-box; transform-origin: 177px 145px; }
+.qv-dress-skirt { animation: qv-dress-sway 1.8s ease-in-out infinite; transform-box: view-box; transform-origin: 150px 205px; }
+.qv-dress-glitter, .qv-dancer-sparkles { animation: qv-glitter 2s ease-in-out infinite; }
+.qv-dress-glitter { fill: #fff; }
 
 @keyframes qv-dance-across {
   0%, 100% { transform: translateX(0) scaleX(1) rotate(-2deg); }
@@ -160,10 +162,11 @@ html.invitation-page-root.has-animated-background body {
   92% { transform: translateX(0) scaleX(-1) rotate(2deg); }
 }
 @keyframes qv-dancer-bounce { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-7px) rotate(1deg); } }
-@keyframes qv-head-nod { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(4deg); } }
-@keyframes qv-arm-left { 0%, 100% { transform: rotate(7deg); } 50% { transform: rotate(-15deg); } }
-@keyframes qv-arm-right { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(16deg); } }
-@keyframes qv-dress-sway { 0%, 100% { transform: skewX(-2deg) rotate(-1deg); } 50% { transform: skewX(3deg) rotate(1deg); } }
+@keyframes qv-head-nod { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2.5deg); } }
+@keyframes qv-arm-left { 0%, 100% { transform: rotate(1.5deg); } 50% { transform: rotate(-2.5deg); } }
+@keyframes qv-arm-right { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(5deg); } }
+@keyframes qv-dress-sway { 0%, 100% { transform: skewX(-1.2deg); } 50% { transform: skewX(1.8deg); } }
+@keyframes qv-hair-sway { 0%, 100% { transform: rotate(-1deg); } 50% { transform: rotate(1.5deg); } }
 @keyframes qv-shadow-pulse { 0%, 100% { opacity: .7; transform: scaleX(1); } 50% { opacity: .45; transform: scaleX(.85); } }
 @keyframes qv-curl-sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(5deg); } }
 @keyframes qv-glitter { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
@@ -254,6 +257,6 @@ html.invitation-page-root.has-animated-background body {
 
 @media (prefers-reduced-motion: reduce) {
   .qv-quinceanera { left: 3%; animation: none; }
-  .qv-dancer-body, .qv-dancer-head, .qv-arm-left, .qv-arm-right, .qv-dress-skirt, .qv-dancer-shadow, .qv-side-curl, .qv-bouquet, .qv-dress-glitter, .qv-dancer-sparkles { animation: none; }
+  .qv-dancer-body, .qv-dancer-head, .qv-hair-back, .qv-arm-left, .qv-arm-right, .qv-dress-skirt, .qv-dancer-shadow, .qv-bouquet, .qv-dress-glitter, .qv-dancer-sparkles { animation: none; }
   .invitation-envelope, .invitation-opener-message { animation: none; }
 }
