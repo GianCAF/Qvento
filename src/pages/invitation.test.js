@@ -29,6 +29,8 @@ describe('invitationPage', () => {
     expect(dom.window.document.querySelector('.invitation-opener-message').textContent).toBe('Toca para abrir tu invitación')
     expect(main.querySelector('.scene-track').hidden).toBe(true)
     expect(main.querySelector('.scene-navigation').hidden).toBe(true)
+    expect(main.querySelectorAll('.scene-card')).toHaveLength(4)
+    expect(main.querySelectorAll('.scene-card > .scene-card-bow')).toHaveLength(4)
     expect(main.querySelector('.invitation-decoration')).toBeNull()
     expect(dom.window.document.querySelector('body > .invitation-decoration')).not.toBeNull()
     dom.window.setTimeout = (callback) => { callback(); return 1 }

@@ -1,3 +1,24 @@
+const ENVELOPE_BOW_MARKUP = `
+  <path class="envelope-bow-paper" d="M-8-3C-26-30-58-38-56-12-54 8-30 12-8 4Z" />
+  <path class="envelope-bow-paper" d="M8-3C26-30 58-38 56-12 54 8 30 12 8 4Z" />
+  <path class="envelope-bow-fold" d="M-12-4C-28-14-42-18-50-14M-12 0C-28-4-42-6-52-4M12-4C28-14 42-18 50-14M12 0C28-4 42-6 52-4" />
+  <path class="envelope-bow-cream" d="M-8 3C-28-3-52 1-48 11-44 19-22 15-8 9Z" />
+  <path class="envelope-bow-cream" d="M8 3C28-3 52 1 48 11 44 19 22 15 8 9Z" />
+  <path class="envelope-bow-cream" d="M-6 8C-14 22-26 38-36 52L-24 48-17 62C-10 44-5 26-2 10Z" />
+  <path class="envelope-bow-cream" d="M6 8C14 22 26 38 36 52L24 48 17 62C10 44 5 26 2 10Z" />
+  <path class="envelope-bow-fold" d="M-8 14C-14 26-20 36-26 46M8 14C14 26 20 36 26 46" />
+  <rect class="envelope-bow-cream" x="-9" y="-9" width="18" height="18" rx="5" />`
+
+export function createInvitationBow(ownerDocument) {
+  const bow = ownerDocument.createElementNS('http://www.w3.org/2000/svg', 'svg')
+  bow.classList.add('scene-card-bow')
+  bow.setAttribute('viewBox', '-62 -62 124 124')
+  bow.setAttribute('aria-hidden', 'true')
+  bow.setAttribute('focusable', 'false')
+  bow.innerHTML = `<g class="envelope-bow">${ENVELOPE_BOW_MARKUP}</g>`
+  return bow
+}
+
 export function renderInvitationOpener(container, { initial = 'Q', onOpen, onOpened } = {}) {
   const opener = container.ownerDocument.createElement('div')
   opener.className = 'invitation-opener'
@@ -29,15 +50,7 @@ export function renderInvitationOpener(container, { initial = 'Q', onOpen, onOpe
             </g>
           </g>
           <g class="envelope-bow" transform="translate(160 80)">
-            <path class="envelope-bow-paper" d="M-8-3C-26-30-58-38-56-12-54 8-30 12-8 4Z" />
-            <path class="envelope-bow-paper" d="M8-3C26-30 58-38 56-12 54 8 30 12 8 4Z" />
-            <path class="envelope-bow-fold" d="M-12-4C-28-14-42-18-50-14M-12 0C-28-4-42-6-52-4M12-4C28-14 42-18 50-14M12 0C28-4 42-6 52-4" />
-            <path class="envelope-bow-cream" d="M-8 3C-28-3-52 1-48 11-44 19-22 15-8 9Z" />
-            <path class="envelope-bow-cream" d="M8 3C28-3 52 1 48 11 44 19 22 15 8 9Z" />
-            <path class="envelope-bow-cream" d="M-6 8C-14 22-26 38-36 52L-24 48-17 62C-10 44-5 26-2 10Z" />
-            <path class="envelope-bow-cream" d="M6 8C14 22 26 38 36 52L24 48 17 62C10 44 5 26 2 10Z" />
-            <path class="envelope-bow-fold" d="M-8 14C-14 26-20 36-26 46M8 14C14 26 20 36 26 46" />
-            <rect class="envelope-bow-cream" x="-9" y="-9" width="18" height="18" rx="5" />
+            ${ENVELOPE_BOW_MARKUP}
           </g>
         </svg>
       </span>

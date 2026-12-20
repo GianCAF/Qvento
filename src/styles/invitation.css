@@ -80,9 +80,10 @@ html.invitation-page-root.has-animated-background body {
 @keyframes qv-opener-exit { 0%, 72% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
 .invitation-scene { position: relative; flex: 0 0 100%; min-height: 100svh; display: grid; place-items: center; overflow: hidden; padding: clamp(1.5rem, 5vh, 4rem) clamp(1rem, 5vw, 6rem); background-color: var(--qv-background); background-image: var(--qv-background-design, none); background-position: center; background-size: cover; }
 .has-animated-background .invitation-scene { background-color: var(--qv-animation-background); background-image: none; }
-.scene-card { position: relative; z-index: 2; isolation: isolate; width: min(43rem, 100%); overflow: hidden; border: 1px solid color-mix(in srgb, var(--qv-primary), transparent 64%); border-radius: 1.4rem; padding: clamp(2.25rem, 5vw, 4rem); background: color-mix(in srgb, var(--qv-qr-card), transparent 10%); box-shadow: 0 28px 80px color-mix(in srgb, var(--qv-primary), transparent 78%); text-align: center; animation: rise .7s ease both; }
+.scene-card { position: relative; z-index: 2; isolation: isolate; width: min(43rem, 100%); overflow: visible; border: 1px solid color-mix(in srgb, var(--qv-primary), transparent 64%); border-radius: 1.4rem; padding: clamp(2.75rem, 5.5vw, 4.5rem) clamp(2.25rem, 5vw, 4rem) clamp(2.25rem, 5vw, 4rem); background: color-mix(in srgb, var(--qv-qr-card), transparent 10%); box-shadow: 0 28px 80px color-mix(in srgb, var(--qv-primary), transparent 78%); text-align: center; animation: rise .7s ease both; }
 .scene-card::before { content: ""; position: absolute; z-index: -1; inset: .65rem; border: 1px solid color-mix(in srgb, var(--qv-primary), transparent 72%); border-radius: .95rem; pointer-events: none; }
 .scene-card::after { content: ""; position: absolute; z-index: -1; inset: 1rem; border-block: 1px solid color-mix(in srgb, var(--qv-secondary), transparent 78%); pointer-events: none; }
+.scene-card-bow { position: absolute; z-index: 3; top: 0; left: 50%; display: block; width: clamp(6.75rem, 15vw, 9rem); height: auto; overflow: visible; filter: drop-shadow(0 .35rem .45rem rgb(15 23 42 / .14)); transform: translate(-50%, -50%); pointer-events: none; }
 .scene-card h1 { max-width: 38rem; margin-inline: auto; color: var(--qv-title); font-size: clamp(2.65rem, 6vw, 4.8rem); line-height: .96; font-weight: 500; letter-spacing: -.035em; overflow-wrap: anywhere; }
 .scene-eyebrow { margin-bottom: .75rem; color: var(--qv-primary); font-family: Montserrat, ui-sans-serif, system-ui, sans-serif; font-size: .66rem; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; }
 .scene-copy { margin: 1.5rem auto 0; max-width: 34rem; font-size: clamp(1.05rem, 2vw, 1.25rem); line-height: 1.72; white-space: pre-line; }
@@ -224,13 +225,13 @@ html.invitation-page-root.has-animated-background body {
 @media (max-width: 560px) {
   .invitation-shell { background-attachment: fixed; }
   .invitation-scene { padding: 1rem .55rem 6.5rem; background-attachment: fixed; }
-  .scene-card { width: calc(100% - .65rem); border-radius: 1rem; padding: 2.35rem 1.3rem 2rem; background: color-mix(in srgb, var(--qv-qr-card), transparent 16%); box-shadow: 0 18px 45px color-mix(in srgb, var(--qv-primary), transparent 82%); }
+  .scene-card { width: calc(100% - .65rem); border-radius: 1rem; padding: 3.25rem 1.3rem 2rem; background: color-mix(in srgb, var(--qv-qr-card), transparent 16%); box-shadow: 0 18px 45px color-mix(in srgb, var(--qv-primary), transparent 82%); }
   .scene-card::before { inset: .42rem; border-radius: .72rem; }
   .scene-card::after { inset: .75rem; }
   .scene-card h1 { font-size: clamp(2rem, 10vw, 2.75rem); line-height: .98; }
   .scene-eyebrow { margin-bottom: .65rem; font-size: .58rem; letter-spacing: .2em; }
   .scene-copy { margin-top: 1.2rem; font-size: 1rem; line-height: 1.64; }
-  .message-card { padding-top: 2.65rem; }
+  .message-card { padding-top: 3.25rem; }
   .scene-monogram { width: 2.6rem; margin-bottom: 1.05rem; font-size: .78rem; }
   .scene-honoree { margin-bottom: 1.3rem; font-size: 1.42rem; }
   .editorial-title { font-size: clamp(2.2rem, 11vw, 2.8rem) !important; }

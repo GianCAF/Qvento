@@ -9,7 +9,7 @@ import { renderAnimatedBackground } from '../components/animated-background.js'
 import { invitationMediaUrl } from '../services/invitation-media.js'
 import { renderQuinceaneraAnimation } from '../components/quinceanera-animation.js'
 import { enableInvitationAudio } from '../components/invitation-audio.js'
-import { renderInvitationOpener } from '../components/invitation-opener.js'
+import { createInvitationBow, renderInvitationOpener } from '../components/invitation-opener.js'
 
 function createArrowButton(direction) {
   const gradientId = `scene-arrow-gradient-${direction}`
@@ -89,12 +89,13 @@ export async function invitationPage(token) {
     section.className = 'invitation-scene'
     const card = document.createElement('div')
     card.className = 'scene-card'
+    const bow = createInvitationBow(document)
     const label = document.createElement('p')
     label.className = 'scene-eyebrow'
     label.textContent = eyebrow
     const heading = document.createElement('h1')
     heading.textContent = title
-    card.append(label, heading)
+    card.append(bow, label, heading)
     section.append(card)
     renderAnimatedBackground(section, theme.animation_style)
     renderQuinceaneraAnimation(section, theme)
