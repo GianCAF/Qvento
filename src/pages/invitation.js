@@ -11,6 +11,8 @@ import { renderQuinceaneraAnimation } from '../components/quinceanera-animation.
 import { enableInvitationAudio } from '../components/invitation-audio.js'
 import { createInvitationBow, renderInvitationOpener } from '../components/invitation-opener.js'
 
+const AUTO_ADVANCE_DELAY = 10_000
+
 function createArrowButton(direction) {
   const gradientId = `scene-arrow-gradient-${direction}`
   const button = document.createElement('button')
@@ -199,6 +201,11 @@ export async function invitationPage(token) {
   let current = 0
   let transitioning = false
   let transitionFallback
+  let inactivityTimer
+  let invitationOpened = false
+  let wasConnected = false
+  let pageActive = true
+  const pageIsHidden = () => document.visibilityState === 'hidden'
 
   const update = () => {
     track.style.transform = `translateX(-${current * 100}%)`
@@ -211,6 +218,18 @@ export async function invitationPage(token) {
     })
   }
 
+  const resetInactivity = () => {
+    window.clearTimeout(inactivityTimer)
+    if (main.isConnected) wasConnected = true
+    if (!invitationOpened || pageIsHidden() || !pageActive || (wasConnected && !main.isConnected)) return
+    inactivityTimer = window.setTimeout(() => {
+      if (main.isConnected) wasConnected = true
+      if (wasConnected && !main.isConnected) return
+      if (transitioning || pageIsHidden()) { resetInactivity(); return }
+      goTo(current === scenes.length - 1 ? 0 : current + 1)
+    }, AUTO_ADVANCE_DELAY)
+  }
+
   const finishTransition = () => {
     if (!transitioning) return
     transitioning = false
@@ -219,6 +238,7 @@ export async function invitationPage(token) {
     previous.disabled = false
     next.disabled = false
     update()
+    resetInactivity()
   }
 
   const goTo = (target) => {
@@ -245,6 +265,20 @@ export async function invitationPage(token) {
     if (event.key === 'ArrowLeft' && current > 0) previous.click()
     if (event.key === 'ArrowRight' && current < scenes.length - 1) next.click()
   })
+  ;['pointerdown', 'touchstart', 'click', 'keydown', 'wheel'].forEach((eventName) => main.addEventListener(eventName, resetInactivity, { passive: true }))
+  main.addEventListener('scroll', resetInactivity, { capture: true, passive: true })
+  const handleVisibility = () => {
+    if (wasConnected && !main.isConnected) {
+      window.clearTimeout(inactivityTimer)
+      document.removeEventListener('visibilitychange', handleVisibility)
+      return
+    }
+    if (pageIsHidden()) window.clearTimeout(inactivityTimer)
+    else resetInactivity()
+  }
+  document.addEventListener('visibilitychange', handleVisibility)
+  window.addEventListener('blur', () => { pageActive = false; window.clearTimeout(inactivityTimer) })
+  window.addEventListener('focus', () => { pageActive = true; resetInactivity() })
 
   const resizeObserver = new ResizeObserver(update)
   scenes.forEach((item) => resizeObserver.observe(item))
@@ -255,10 +289,12 @@ export async function invitationPage(token) {
     initial: data.celebrant_name,
     onOpen: () => audioPlayback?.play(),
     onOpened: () => {
+      invitationOpened = true
       track.hidden = false
       navigation.hidden = false
       main.classList.remove('is-sealed')
       update()
+      resetInactivity()
       main.focus({ preventScroll: true })
     },
   })

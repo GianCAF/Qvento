@@ -25,6 +25,7 @@ describe('invitationPage', () => {
     dom.window.requestAnimationFrame = (callback) => callback()
     const { invitationPage } = await import('./invitation.js')
     const main = await invitationPage('a'.repeat(64))
+    dom.window.document.querySelector('#app').append(main)
     expect(main.classList.contains('is-sealed')).toBe(true)
     expect(main.querySelector('.invitation-opener')).toBeNull()
     expect(dom.window.document.querySelector('body > .invitation-opener')).not.toBeNull()
@@ -43,13 +44,24 @@ describe('invitationPage', () => {
     expect(reception.lastElementChild.classList.contains('scene-schedule-time')).toBe(true)
     expect(main.querySelector('.invitation-decoration')).toBeNull()
     expect(dom.window.document.querySelector('body > .invitation-decoration')).not.toBeNull()
-    dom.window.setTimeout = (callback) => { callback(); return 1 }
+    const timers = []
+    dom.window.clearTimeout = vi.fn()
+    dom.window.setTimeout = (callback, delay) => {
+      const id = timers.length + 1
+      timers.push({ callback, delay, id })
+      if (delay === 1450 || delay === 850) callback()
+      return id
+    }
     dom.window.document.querySelector('.invitation-opener-button').click()
     expect(main.querySelector('.scene-track').hidden).toBe(false)
     expect(main.querySelector('.scene-navigation').hidden).toBe(false)
     expect(dom.window.document.querySelector('.invitation-opener')).toBeNull()
     const decoration = dom.window.document.querySelector('body > .invitation-decoration')
     expect(decoration.hidden).toBe(false)
+    const automaticAdvance = timers.find((timer) => timer.delay === 10_000)
+    expect(automaticAdvance).toBeDefined()
+    automaticAdvance.callback()
+    expect(main.querySelector('.scene-progress').textContent).toBe('2 / 4')
     const next = main.querySelector('.scene-arrow-next')
     next.click(); next.click(); next.click()
     expect(decoration.hidden).toBe(true)

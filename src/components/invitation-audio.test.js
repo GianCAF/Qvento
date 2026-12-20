@@ -18,4 +18,23 @@ describe('enableInvitationAudio', () => {
     expect(audio.loop).toBe(true)
     expect(audio.preload).toBe('auto')
   })
+
+  it('pausa al quedar en segundo plano y reanuda al volver', async () => {
+    const dom = new JSDOM('<main><audio></audio></main>', { pretendToBeVisual: true })
+    const main = dom.window.document.querySelector('main')
+    const audio = main.querySelector('audio')
+    audio.play = vi.fn().mockResolvedValue(undefined)
+    audio.pause = vi.fn()
+    let visibilityState = 'visible'
+    Object.defineProperty(dom.window.document, 'visibilityState', { configurable: true, get: () => visibilityState })
+    const playback = enableInvitationAudio(audio, main)
+    expect(await playback.play()).toBe(true)
+    visibilityState = 'hidden'
+    dom.window.document.dispatchEvent(new dom.window.Event('visibilitychange'))
+    expect(audio.pause).toHaveBeenCalledOnce()
+    visibilityState = 'visible'
+    dom.window.document.dispatchEvent(new dom.window.Event('visibilitychange'))
+    await vi.waitFor(() => expect(audio.play).toHaveBeenCalledTimes(2))
+    playback.dispose()
+  })
 })
