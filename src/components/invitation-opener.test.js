@@ -13,6 +13,8 @@ describe('renderInvitationOpener', () => {
     const button = opener.querySelector('button')
     expect(button.textContent).toContain('Toca para abrir tu invitación')
     expect(opener.querySelector('.envelope-filigree')).not.toBeNull()
+    expect(opener.querySelector('.envelope-bow')).not.toBeNull()
+    expect(opener.querySelectorAll('.envelope-bow-cream')).toHaveLength(5)
     expect(opener.querySelector('.envelope-body-fold')).not.toBeNull()
     expect(opener.querySelector('.envelope-flap-paper')).not.toBeNull()
     expect(opener.querySelector('.envelope-seal-mark').textContent).toBe('M')

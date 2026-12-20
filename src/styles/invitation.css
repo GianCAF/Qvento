@@ -58,7 +58,10 @@ html.invitation-page-root.has-animated-background body {
 .envelope-flap-paper { fill: #fff; stroke: color-mix(in srgb, var(--qv-primary), transparent 48%); stroke-width: 1.7; vector-effect: non-scaling-stroke; }
 .envelope-filigree { fill: none; stroke: color-mix(in srgb, var(--qv-primary), transparent 28%); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1px 0 white) drop-shadow(0 -1px 0 rgb(15 23 42 / .1)); }
 .envelope-filigree-side { opacity: .86; }
-.envelope-filigree-center { stroke-width: 2; }
+.envelope-bow-paper, .envelope-bow-cream { stroke: color-mix(in srgb, var(--qv-primary), #000 42%); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.envelope-bow-paper { fill: #fff; }
+.envelope-bow-cream { fill: color-mix(in srgb, var(--qv-primary), white 82%); }
+.envelope-bow-fold { fill: none; stroke: color-mix(in srgb, var(--qv-primary), #000 42%); stroke-width: 1; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .envelope-seal { position: absolute; z-index: 6; top: 7.6rem; left: 50%; display: grid; place-items: center; width: 3rem; aspect-ratio: 1; border: .16rem solid color-mix(in srgb, var(--qv-primary), #000 14%); border-radius: 50%; background: var(--qv-primary); box-shadow: inset 0 0 0 .15rem color-mix(in srgb, var(--qv-primary), white 30%), 0 .35rem .7rem color-mix(in srgb, var(--qv-primary), transparent 65%); transform: translateX(-50%); transition: opacity .25s ease, transform .4s ease; }
 .envelope-seal-mark { color: white; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.55rem; font-weight: 700; line-height: 1; text-shadow: 0 1px 0 color-mix(in srgb, var(--qv-primary), #000 30%); }
 .invitation-opener-message { margin-top: .5rem; color: var(--qv-title); font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(1.8rem, 6vw, 2.6rem); font-weight: 600; line-height: 1.05; text-align: center; }
