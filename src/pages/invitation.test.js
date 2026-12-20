@@ -36,7 +36,11 @@ describe('invitationPage', () => {
     expect(main.querySelector('.dress-code')).toBeNull()
     const mass = main.querySelector('[data-section="details"] .scene-mass')
     expect(mass.textContent).toContain('Parroquia de San José')
-    expect(mass.nextElementSibling.classList.contains('scene-copy')).toBe(true)
+    expect(mass.lastElementChild.classList.contains('scene-schedule-time')).toBe(true)
+    const reception = mass.nextElementSibling
+    expect(reception.classList.contains('scene-reception')).toBe(true)
+    expect(reception.firstElementChild.textContent).toBe('Recepción')
+    expect(reception.lastElementChild.classList.contains('scene-schedule-time')).toBe(true)
     expect(main.querySelector('.invitation-decoration')).toBeNull()
     expect(dom.window.document.querySelector('body > .invitation-decoration')).not.toBeNull()
     dom.window.setTimeout = (callback) => { callback(); return 1 }

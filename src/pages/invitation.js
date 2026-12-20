@@ -146,16 +146,6 @@ export async function invitationPage(token) {
 
   const eventDate = new Date(data.event_date)
   const details = scene('details', 'Agenda la fecha', new Intl.DateTimeFormat('es-MX', { dateStyle: 'full' }).format(eventDate))
-  if (data.has_mass && data.mass_location && data.mass_time) {
-    const mass = document.createElement('div'); mass.className = 'scene-mass'
-    const massLabel = document.createElement('strong'); massLabel.textContent = 'Misa'
-    const massDetails = document.createElement('span'); massDetails.textContent = `${formatClockTime(data.mass_time)} · ${data.mass_location}`
-    mass.append(massLabel, massDetails); details.append(mass)
-  }
-  const detailCopy = document.createElement('p')
-  detailCopy.className = 'scene-copy'
-  detailCopy.textContent = `${new Intl.DateTimeFormat('es-MX', { timeStyle: 'short' }).format(eventDate)} · ${data.event_address}`
-  details.append(detailCopy)
   if (data.event_description) {
     const description = document.createElement('p')
     description.className = 'mt-4'
@@ -170,6 +160,18 @@ export async function invitationPage(token) {
     dressCode.append(label, ` ${data.dress_code}`)
     details.append(dressCode)
   }
+  if (data.has_mass && data.mass_location && data.mass_time) {
+    const mass = document.createElement('div'); mass.className = 'scene-schedule scene-mass'
+    const massLabel = document.createElement('strong'); massLabel.textContent = 'Misa'
+    const massLocation = document.createElement('span'); massLocation.textContent = data.mass_location
+    const massTime = document.createElement('time'); massTime.className = 'scene-schedule-time'; massTime.textContent = formatClockTime(data.mass_time)
+    mass.append(massLabel, massLocation, massTime); details.append(mass)
+  }
+  const reception = document.createElement('div'); reception.className = 'scene-schedule scene-reception'
+  const receptionLabel = document.createElement('strong'); receptionLabel.textContent = 'Recepción'
+  const receptionLocation = document.createElement('span'); receptionLocation.textContent = data.event_address
+  const receptionTime = document.createElement('time'); receptionTime.className = 'scene-schedule-time'; receptionTime.dateTime = eventDate.toISOString(); receptionTime.textContent = new Intl.DateTimeFormat('es-MX', { timeStyle: 'short' }).format(eventDate)
+  reception.append(receptionLabel, receptionLocation, receptionTime); details.append(reception)
 
   const pass = scene('pass', 'Entrada digital', data.guest_name)
   pass.parentElement.classList.add('qr-scene')
