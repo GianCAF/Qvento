@@ -80,7 +80,7 @@ html.invitation-page-root.has-animated-background body {
 @keyframes qv-opener-exit { 0%, 72% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
 .invitation-scene { position: relative; flex: 0 0 100%; min-height: 100svh; display: grid; place-items: center; overflow: hidden; padding: clamp(1.5rem, 5vh, 4rem) clamp(1rem, 5vw, 6rem); background-color: var(--qv-background); background-image: var(--qv-background-design, none); background-position: center; background-size: cover; }
 .has-animated-background .invitation-scene { background-color: var(--qv-animation-background); background-image: none; }
-.scene-card { position: relative; z-index: 2; isolation: isolate; width: min(43rem, 100%); margin-top: clamp(4rem, 9vh, 6rem); overflow: visible; border: 1px solid color-mix(in srgb, var(--qv-primary), transparent 64%); border-radius: 1.4rem; padding: clamp(2.75rem, 5.5vw, 4.5rem) clamp(2.25rem, 5vw, 4rem) clamp(2.25rem, 5vw, 4rem); background: color-mix(in srgb, var(--qv-qr-card), transparent 10%); box-shadow: 0 28px 80px color-mix(in srgb, var(--qv-primary), transparent 78%); text-align: center; animation: rise .7s ease both; }
+.scene-card { position: relative; z-index: 2; isolation: isolate; width: min(43rem, 100%); margin-top: clamp(4rem, 9vh, 6rem); overflow: visible; border: 1px solid color-mix(in srgb, var(--qv-primary), transparent 64%); border-radius: 1.4rem; padding: calc(clamp(2.75rem, 5.5vw, 4.5rem) + 15px) clamp(2.25rem, 5vw, 4rem) clamp(2.25rem, 5vw, 4rem); background: color-mix(in srgb, var(--qv-qr-card), transparent 10%); box-shadow: 0 28px 80px color-mix(in srgb, var(--qv-primary), transparent 78%); text-align: center; animation: rise .7s ease both; }
 .scene-card::before { content: ""; position: absolute; z-index: -1; inset: .65rem; border: 1px solid color-mix(in srgb, var(--qv-primary), transparent 72%); border-radius: .95rem; pointer-events: none; }
 .scene-card::after { content: ""; position: absolute; z-index: -1; inset: 1rem; border-block: 1px solid color-mix(in srgb, var(--qv-secondary), transparent 78%); pointer-events: none; }
 .scene-card-bow { position: absolute; z-index: 3; top: 0; left: 50%; display: block; width: clamp(6.75rem, 15vw, 9rem); height: auto; overflow: visible; filter: drop-shadow(0 .35rem .45rem rgb(15 23 42 / .14)); transform: translate(-50%, -50%); pointer-events: none; }
@@ -192,7 +192,7 @@ html.invitation-page-root.has-animated-background body {
 @keyframes qv-flower-open { 0%, 28% { transform: translate(-50%, -40%) rotate(45deg) scale(0); } 42%, 75% { transform: translate(-50%, -40%) rotate(45deg) scale(1); } 92%, 100% { transform: translate(-50%, -40%) rotate(45deg) scale(.4); } }
 
 .qr-scene { background-color: var(--qv-qr-background); background-image: var(--qv-background-design, none); }
-.qr-scene .scene-card { padding-top: clamp(2.75rem, 4.5vw, 3.5rem); padding-bottom: clamp(1.25rem, 3vw, 2rem); }
+.qr-scene .scene-card { padding-top: calc(clamp(2.75rem, 4.5vw, 3.5rem) + 15px); padding-bottom: clamp(1.25rem, 3vw, 2rem); }
 .qr-scene .scene-card h1 { font-size: clamp(2rem, 4.8vw, 3.5rem); }
 .qr-scene .scene-eyebrow { margin-bottom: .35rem; }
 .dress-code { width: fit-content; max-width: 100%; margin: 1.5rem auto 0; border-block: 1px solid color-mix(in srgb, var(--qv-primary), transparent 68%); padding: .7rem 1rem; color: var(--qv-text); font-family: Montserrat, ui-sans-serif, system-ui, sans-serif; font-size: clamp(.8rem, 1.8vw, .95rem); line-height: 1.5; }
@@ -228,8 +228,8 @@ html.invitation-page-root.has-animated-background body {
 @media (max-width: 560px) {
   .invitation-shell { background-attachment: fixed; }
   .invitation-scene { padding: 1rem .55rem 6.5rem; background-attachment: fixed; }
-  .scene-card { width: calc(100% - .65rem); border-radius: 1rem; padding: 3.25rem 1.3rem 2rem; background: color-mix(in srgb, var(--qv-qr-card), transparent 16%); box-shadow: 0 18px 45px color-mix(in srgb, var(--qv-primary), transparent 82%); }
-  .qr-scene .scene-card { padding: 3rem 1.1rem 1.25rem; }
+  .scene-card { width: calc(100% - .65rem); border-radius: 1rem; padding: calc(3.25rem + 15px) 1.3rem 2rem; background: color-mix(in srgb, var(--qv-qr-card), transparent 16%); box-shadow: 0 18px 45px color-mix(in srgb, var(--qv-primary), transparent 82%); }
+  .qr-scene .scene-card { padding: calc(3rem + 15px) 1.1rem 1.25rem; }
   .scene-card::before { inset: .42rem; border-radius: .72rem; }
   .scene-card::after { inset: .75rem; }
   .scene-card h1 { font-size: clamp(2rem, 10vw, 2.75rem); line-height: .98; }
