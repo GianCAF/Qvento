@@ -13,7 +13,7 @@ Qvento es una aplicación web estática construida con Vite, Tailwind CSS y mód
 
 ## Token de invitación
 
-La RPC `issue_guest_invitation` genera 32 bytes aleatorios en PostgreSQL, guarda únicamente SHA-256 y devuelve el token original una sola vez al administrador autorizado. El enlace debe copiarse o compartirse en ese momento. Si se pierde, no se recupera: se regenera y el hash anterior queda invalidado.
+La RPC `issue_guest_invitation` genera un token aleatorio por invitado y lo conserva en un esquema privado. Solo un administrador con permiso sobre el evento puede volver a obtenerlo. Para los pases anteriores, el último hash vigente se conserva y ambos enlaces apuntan al mismo registro de asistencia.
 
 La invitación pública llama a `get_public_invitation(token)`, que compara el hash y devuelve exclusivamente los datos necesarios de ese invitado y evento. Abrirla nunca cambia `archived`.
 

@@ -10,7 +10,7 @@ Ejecutar primero `npm test` y `npm run build`. Para la matriz integrada se recom
 | 4 | Alterar `admin_id` desde DevTools | PostgreSQL rechaza la columna. |
 | 5 | Registrar invitado individual/CSV | Todos quedan ligados al evento propio. |
 | 6 | Admin ajeno consulta/edita invitado | La consulta no devuelve filas y la escritura no afecta filas. |
-| 7 | Generar invitación | Se muestra token una vez; la tabla contiene solo hash. |
+| 7 | Generar invitación dos veces y editar el evento | El enlace es el mismo y abre sin sesión con los datos actualizados. El último enlace vigente del sistema anterior sigue abriendo el mismo pase. |
 | 8 | Abrir invitación varias veces | Continúa disponible y `archived` permanece falso. |
 | 9 | Cambiar ocho colores | Vista previa y página pública usan el tema; valores inválidos usan defaults. |
 | 10 | Mensaje con variables y HTML | Sustituye variables; el HTML aparece como texto, sin ejecutarse. |

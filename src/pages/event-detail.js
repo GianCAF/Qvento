@@ -19,7 +19,7 @@ function invitationModal(token, guestName) {
   const url = invitationUrl(token)
   const content = document.createElement('div'); content.className = 'grid gap-4 text-center'
   const canvas = document.createElement('canvas'); canvas.className = 'mx-auto rounded-xl bg-white p-2'
-  const warning = document.createElement('p'); warning.className = 'rounded-xl bg-amber-50 p-3 text-sm text-amber-900'; warning.textContent = 'Guarda o comparte este enlace ahora. Por seguridad, Qvento no puede recuperar el token después.'
+  const linkHelp = document.createElement('p'); linkHelp.className = 'text-sm text-slate-500'; linkHelp.textContent = 'Puedes volver a copiar este mismo enlace desde el evento. Cualquier persona con el enlace puede abrir la invitación.'
   const input = document.createElement('input'); input.className = 'input'; input.readOnly = true; input.value = url
   const actions = document.createElement('div'); actions.className = 'flex flex-wrap justify-center gap-2'
   const copy = Object.assign(document.createElement('button'), { className: 'button-secondary', textContent: 'Copiar enlace' })
@@ -27,7 +27,7 @@ function invitationModal(token, guestName) {
   const share = document.createElement('a'); share.className = 'button-primary'; share.target = '_blank'; share.rel = 'noopener'; share.textContent = 'Compartir por WhatsApp'; share.href = `https://wa.me/?text=${encodeURIComponent(`Hola ${guestName}, esta es tu invitación: ${url}`)}`
   copy.addEventListener('click', async () => { await navigator.clipboard.writeText(url); showToast('Enlace copiado.', 'success') })
   download.addEventListener('click', () => downloadQr(canvas, `invitacion-${guestName.replace(/\s+/g, '-').toLowerCase()}.png`))
-  actions.append(copy, download, share); content.append(canvas, input, warning, actions); renderQr(canvas, url)
+  actions.append(copy, download, share); content.append(canvas, input, linkHelp, actions); renderQr(canvas, url)
   createModal({ title: `Invitación de ${guestName}`, content, confirmLabel: 'Listo' })
 }
 
@@ -41,9 +41,19 @@ function guestRow(guest, refresh) {
   const state = document.createElement('span'); state.className = `status status-${guest.is_revoked ? 'revoked' : guest.archived ? 'used' : 'available'}`; state.textContent = guest.is_revoked ? 'Revocado' : guest.archived ? 'Utilizado' : guest.checked_in_count ? 'Ingreso parcial' : 'Disponible'
   const actions = document.createElement('div'); actions.className = 'flex flex-wrap items-center gap-2'
   const edit = Object.assign(document.createElement('button'), { className: 'button-small', textContent: 'Editar' })
-  const generate = Object.assign(document.createElement('button'), { className: 'button-small', textContent: guest.is_revoked ? 'Regenerar' : 'Generar enlace' })
+  const generate = Object.assign(document.createElement('button'), { className: 'button-small', textContent: 'Generar enlace' })
   const revoke = Object.assign(document.createElement('button'), { className: 'button-small button-danger', textContent: guest.is_revoked ? 'Reactivar' : 'Revocar' })
-  generate.addEventListener('click', async () => { try { const result = await issueInvitation(guest.id); invitationModal(result.token, guest.full_name); await refresh() } catch (cause) { showToast(cause.message, 'error') } })
+  generate.addEventListener('click', async () => {
+    generate.disabled = true
+    try {
+      const result = await issueInvitation(guest.id)
+      invitationModal(result.token, guest.full_name)
+    } catch (cause) {
+      showToast(cause.message, 'error')
+    } finally {
+      generate.disabled = false
+    }
+  })
   edit.addEventListener('click', () => {
     const form = document.createElement('form'); form.className = 'grid gap-3'
     ;[['full_name', 'Nombre', guest.full_name], ['email', 'Correo', guest.email || ''], ['phone', 'Teléfono', guest.phone || '']].forEach(([key, label, value]) => { const field = document.createElement('label'); field.className = 'field'; field.textContent = label; const input = document.createElement('input'); input.name = key; input.value = value; field.append(input); form.append(field) })

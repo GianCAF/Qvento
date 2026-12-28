@@ -68,7 +68,7 @@ Activa el proveedor Email. Las cuentas se crean mediante invitación; no existe 
 
 ## Flujo seguro de invitaciones
 
-`issue_guest_invitation` crea 32 bytes aleatorios, guarda SHA-256 y devuelve el token una sola vez. El administrador debe copiar o compartir el enlace al generarlo. Un token perdido no se puede reconstruir; se regenera, invalidando el anterior.
+`issue_guest_invitation` devuelve un enlace estable por invitado al administrador autorizado. La primera vez que se abre este control para un pase del sistema anterior se crea un enlace estable y se conserva el acceso con su último enlace válido. La invitación pública se abre sin iniciar sesión mediante una consulta limitada al código de su enlace.
 
 Abrir `/invitacion/TOKEN` solo lee datos mínimos. El lector usa `prevalidate_invitation`; únicamente `confirm_guest_check_in` marca el acceso como utilizado. La actualización condicional hace que dos confirmaciones simultáneas no puedan aprobar la misma entrada.
 
