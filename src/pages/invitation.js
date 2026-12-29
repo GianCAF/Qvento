@@ -12,6 +12,7 @@ import { enableInvitationAudio } from '../components/invitation-audio.js'
 import { createInvitationBow, renderInvitationOpener } from '../components/invitation-opener.js'
 
 const AUTO_ADVANCE_DELAY = 10_000
+const READING_WORDS_PER_MINUTE = 82
 
 function createArrowButton(direction) {
   const gradientId = `scene-arrow-gradient-${direction}`
@@ -140,11 +141,14 @@ export async function invitationPage(token) {
   messageHeading.after(divider)
   const copy = document.createElement('p')
   copy.className = 'scene-copy'
-  renderDropCap(copy, renderInvitationMessage(
+  const messageText = renderInvitationMessage(
     data.invitation_message || DEFAULT_INVITATION_MESSAGE,
     invitationVariables(data, data.guest_name),
-  ))
+  )
+  renderDropCap(copy, messageText)
   message.append(copy)
+  const wordCount = messageText.match(/[\p{L}\p{N}]+(?:[’'-][\p{L}\p{N}]+)*/gu)?.length ?? 0
+  const messageReadingDelay = Math.ceil(wordCount * 60_000 / READING_WORDS_PER_MINUTE)
 
   const eventDate = new Date(data.event_date)
   const details = scene('details', 'Agenda la fecha', new Intl.DateTimeFormat('es-MX', { dateStyle: 'full' }).format(eventDate))
@@ -218,16 +222,22 @@ export async function invitationPage(token) {
     })
   }
 
-  const resetInactivity = () => {
+  const isMessageScene = () => scenes[current].dataset.section === 'message'
+
+  const scheduleAutoAdvance = () => {
     window.clearTimeout(inactivityTimer)
     if (main.isConnected) wasConnected = true
-    if (!invitationOpened || pageIsHidden() || !pageActive || (wasConnected && !main.isConnected)) return
+    if (!invitationOpened || transitioning || pageIsHidden() || !pageActive || (wasConnected && !main.isConnected)) return
     inactivityTimer = window.setTimeout(() => {
       if (main.isConnected) wasConnected = true
       if (wasConnected && !main.isConnected) return
-      if (transitioning || pageIsHidden()) { resetInactivity(); return }
+      if (transitioning || pageIsHidden() || !pageActive) return
       goTo(current === scenes.length - 1 ? 0 : current + 1)
-    }, AUTO_ADVANCE_DELAY)
+    }, isMessageScene() ? messageReadingDelay : AUTO_ADVANCE_DELAY)
+  }
+
+  const resetInactivity = () => {
+    if (!isMessageScene()) scheduleAutoAdvance()
   }
 
   const finishTransition = () => {
@@ -238,11 +248,12 @@ export async function invitationPage(token) {
     previous.disabled = false
     next.disabled = false
     update()
-    resetInactivity()
+    scheduleAutoAdvance()
   }
 
   const goTo = (target) => {
     if (transitioning || target === current || target < 0 || target >= scenes.length) return
+    window.clearTimeout(inactivityTimer)
     transitioning = true
     previous.disabled = true
     next.disabled = true
@@ -274,11 +285,11 @@ export async function invitationPage(token) {
       return
     }
     if (pageIsHidden()) window.clearTimeout(inactivityTimer)
-    else resetInactivity()
+    else scheduleAutoAdvance()
   }
   document.addEventListener('visibilitychange', handleVisibility)
   window.addEventListener('blur', () => { pageActive = false; window.clearTimeout(inactivityTimer) })
-  window.addEventListener('focus', () => { pageActive = true; resetInactivity() })
+  window.addEventListener('focus', () => { pageActive = true; scheduleAutoAdvance() })
 
   const resizeObserver = new ResizeObserver(update)
   scenes.forEach((item) => resizeObserver.observe(item))
@@ -294,7 +305,7 @@ export async function invitationPage(token) {
       navigation.hidden = false
       main.classList.remove('is-sealed')
       update()
-      resetInactivity()
+      scheduleAutoAdvance()
       main.focus({ preventScroll: true })
     },
   })
