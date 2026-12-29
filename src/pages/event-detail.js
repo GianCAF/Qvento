@@ -24,7 +24,7 @@ function invitationModal(token, guestName) {
   const actions = document.createElement('div'); actions.className = 'flex flex-wrap justify-center gap-2'
   const copy = Object.assign(document.createElement('button'), { className: 'button-secondary', textContent: 'Copiar enlace' })
   const download = Object.assign(document.createElement('button'), { className: 'button-secondary', textContent: 'Descargar PNG' })
-  const share = document.createElement('a'); share.className = 'button-primary'; share.target = '_blank'; share.rel = 'noopener'; share.textContent = 'Compartir por WhatsApp'; share.href = `https://wa.me/?text=${encodeURIComponent(`Hola ${guestName}, esta es tu invitación: ${url}`)}`
+  const share = document.createElement('a'); share.className = 'button-primary'; share.target = '_blank'; share.rel = 'noopener'; share.textContent = 'Compartir por WhatsApp'; share.href = `https://wa.me/?text=${encodeURIComponent(`Estas cordialemente invitado a mi fiesta, esta es tu invitación\n${url}`)}`
   copy.addEventListener('click', async () => { await navigator.clipboard.writeText(url); showToast('Enlace copiado.', 'success') })
   download.addEventListener('click', () => downloadQr(canvas, `invitacion-${guestName.replace(/\s+/g, '-').toLowerCase()}.png`))
   actions.append(copy, download, share); content.append(canvas, input, linkHelp, actions); renderQr(canvas, url)
